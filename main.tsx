@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X } from "luci
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
+const orangeKitchenUrl = "https://orange-kitchen-lemon.vercel.app/"
 type Piece = { image: string; title: string; label: string }
 type Series = { id: string; name: string; type: string; pieces: Piece[] }
 type Current = { series: Series; index: number }
@@ -181,7 +182,7 @@ function App() {
         <p className="swipe-hint">Swipe through the work. Tap any piece to see it full size.</p>
         {series.map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
           <div className="project-info">
-            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}</div>
+            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}{collection.id === "identities" && <a className="project-note-link" href={orangeKitchenUrl} target="_blank" rel="noreferrer">Visit Orange Kitchen <ArrowUpRight size={14} aria-hidden="true"/></a>}</div>
           </div>
           <SwipeGallery collection={collection} onOpen={open}/>
           {collection.id === "loveline" && <section id="loveline-case" className="case-study" aria-labelledby="loveline-case-title">
@@ -207,6 +208,7 @@ function App() {
         <div className="section-line"><h2 id="products-title">On the web<span>.</span></h2></div>
         <div className="product-list">
           <article><p className="kicker">PRIVATE MESSAGING</p><h3>Loveline</h3><p>I work on the visual identity, product direction, and chat experience for this app for long-distance couples.</p><a href="#loveline">See the campaign <ArrowUpRight size={15} aria-hidden="true"/></a></article>
+          <article><p className="kicker">RESTAURANT WEBSITE</p><h3>Orange Kitchen</h3><p>Good Food. Great Taste. Delivered Fresh.</p><a href={orangeKitchenUrl} target="_blank" rel="noreferrer">Visit Orange Kitchen <ArrowUpRight size={15} aria-hidden="true"/></a></article>
           <article><p className="kicker">STUDY PROTOTYPE</p><h3>Medical Slide Tutor</h3><p>A prototype that turns lecture slides into plain-English explanations and revision notes.</p><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer">Open prototype <ArrowUpRight size={15} aria-hidden="true"/></a></article>
         </div>
       </section>
