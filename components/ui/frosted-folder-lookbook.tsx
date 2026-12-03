@@ -9,9 +9,10 @@ type Props = {
   tint: string
   sheets: FolderSheet[]
   defaultOpen?: boolean
+  portrait?: boolean
 }
 
-export function FrostedFolderLookbook({ index, title, subtitle, tint, sheets, defaultOpen = false }: Props) {
+export function FrostedFolderLookbook({ index, title, subtitle, tint, sheets, defaultOpen = false, portrait = false }: Props) {
   const id = React.useId()
   const [selected, setSelected] = React.useState<FolderSheet | null>(null)
   const dialog = React.useRef<HTMLDialogElement>(null)
@@ -22,7 +23,7 @@ export function FrostedFolderLookbook({ index, title, subtitle, tint, sheets, de
     if (selected && el && !el.open) el.showModal()
   }, [selected])
 
-  return <article className="collection" style={{ "--tint": tint } as React.CSSProperties}>
+  return <article className={portrait ? "collection collection-portrait" : "collection"} style={{ "--tint": tint } as React.CSSProperties}>
     <details open={defaultOpen || undefined}>
       <summary>
         <span className="collection-no">{index}</span>

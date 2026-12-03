@@ -6,6 +6,13 @@ import "./styles.css"
 
 const sheet = (image:string, title:string, detail:string):FolderSheet => ({ image: `/art/${image}.webp`, title, detail })
 const collections = [
+  { title: "Loveline campaign", subtitle: "Social campaign", tint: "#8b3858", portrait: true, sheets: [
+    sheet("loveline-space-for-two", "A little space for two", "Brand launch"),
+    sheet("loveline-get-home", "Text me when you get home", "Brand campaign"),
+    sheet("loveline-moments", "Save the little moments", "Memories"),
+    sheet("loveline-open-when", "Open when you miss me", "Open When letters"),
+    sheet("loveline-doomsday", "Doomsday December", "Seasonal campaign"),
+  ] },
   { title: "Kitchen identities", subtitle: "Branding & packaging", tint: "#bf9d59", sheets: [
     sheet("orange-identity", "Orange Kitchen", "Mascot & wordmark"),
     sheet("orange-banner", "Orange Kitchen", "Promotional banner"),
@@ -36,27 +43,27 @@ function App() {
         <div className="hero-copy">
           <p className="eyebrow"><span className="accent-dot"/> Visual design & digital products</p>
           <h1 id="hero-title">Ideas made<br/>{" "}<em>visible.</em></h1>
-          <p className="intro">I’m Jai Prakash. I design brand identities, campaigns, and digital products from Tbilisi, Georgia.</p>
+          <p className="intro">I design identities, campaigns, and digital products. Based in Tbilisi.</p>
           <a className="cta" href="#work">Explore selected work <ArrowDown size={17} aria-hidden="true"/></a>
         </div>
         <figure className="hero-visual">
-          <div className="hero-art"><img src="/art/global-poster.webp" alt="GlobalChat launch campaign poster" fetchPriority="high" decoding="async"/></div>
-          <figcaption><span><small>Featured project</small><strong>GlobalChat</strong></span><span className="hero-category">Launch campaign</span></figcaption>
+          <div className="hero-art"><img src="/art/loveline-space-for-two.webp" width={1000} height={1250} alt="Loveline poster: A little space for two" fetchPriority="high" decoding="async"/></div>
+          <figcaption><span><small>Featured work</small><strong>Loveline</strong></span><span className="hero-category">Poster series</span></figcaption>
         </figure>
       </section>
       <section id="work" className="work-section">
-        <div className="section-heading"><div><p className="eyebrow">01 / Design</p><h2>Selected work</h2></div><p>Packaging, campaigns, and print.<br/>Open any collection to see the artwork.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">01 / Design</p><h2>Selected work</h2></div><p>Campaigns, packaging, and print.</p></div>
         {collections.map((collection, i) => <FrostedFolderLookbook key={collection.title} index={`0${i + 1}`} defaultOpen={i === 0} {...collection}/>)}
       </section>
       <section id="products" className="products">
-        <div className="section-heading"><div><p className="eyebrow">02 / Product</p><h2>Digital projects</h2></div><p>Design in the context of a working product.</p></div>
+        <div className="section-heading"><div><p className="eyebrow">02 / Product</p><h2>Digital projects</h2></div></div>
         <div className="product-grid">
           <article className="product-card">
-            <div className="love-note" aria-hidden="true"><span>LOVELINE</span><p>A place for <em>two.</em></p></div>
+
             <div className="product-content"><p className="eyebrow">Previously Ghostline</p><h3>Loveline</h3><p>A private space for long-distance couples. I manage the product direction, visual identity, and chat experience.</p></div>
           </article>
           <article className="product-card">
-            <div className="tutor-note" aria-hidden="true"><span>STUDY PROTOTYPE</span><p>From slides<br/>to <em>study notes.</em></p></div>
+
             <div className="product-content"><p className="eyebrow">Education technology</p><h3>Medical Slide Tutor</h3><p>A study prototype designed to turn lecture slides into plain-English explanations and revision notes.</p><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer">Open prototype <ArrowUpRight size={16} aria-hidden="true"/></a></div>
           </article>
         </div>
