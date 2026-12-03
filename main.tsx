@@ -24,10 +24,10 @@ const series: Series[] = [
     id: "identities", name: "Kitchen identities", type: "Branding & packaging",
     note: "A mascot and wordmark for Orange Kitchen, plus identity and packaging work for NUGZAP.",
     pieces: [
+      piece("nugzap-label", "NUGZAP Foods", "Groundnut oil packaging"),
       piece("orange-identity", "Orange Kitchen", "Mascot & wordmark"),
       piece("orange-banner", "Orange Kitchen", "Promotional banner"),
       piece("nugzap-identity", "NUGZAP", "Kitchen identity"),
-      piece("nugzap-label", "NUGZAP Foods", "Groundnut oil packaging"),
     ],
   },
   {
@@ -57,6 +57,7 @@ function App() {
   const trigger = useRef<HTMLButtonElement | null>(null)
   const selected = current?.series.pieces[current.index]
   const featured = series[0]
+  const phonePoster = featured.pieces[1]
 
   useLayoutEffect(() => {
     if (current && dialog.current && !dialog.current.open) {
@@ -114,14 +115,22 @@ function App() {
             <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3><p>{collection.note}</p>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}</div>
           </div>
           <div className="art-grid" style={{ "--columns": collection.pieces.length } as React.CSSProperties}>
-            {collection.pieces.map((art, index) => <button key={art.image} className="art-tile" type="button"
+            {collection.pieces.map((art, index) => <button key={art.image} className={collection.id === "identities" && index === 0 ? "art-tile art-tile-packaging" : "art-tile"} type="button"
               aria-label={`View ${art.title} — ${art.label}`} onClick={event => open(collection, index, event.currentTarget)}>
               <span className="art-image"><img src={art.image} alt="" loading="lazy" decoding="async"/></span>
               <span className="art-meta"><span><small>{art.label}</small><strong>{art.title}</strong></span><ArrowUpRight size={16} aria-hidden="true"/></span>
             </button>)}
           </div>
           {collection.id === "loveline" && <section id="loveline-case" className="case-study" aria-labelledby="loveline-case-title">
-            <div className="case-heading"><p className="kicker">LOVELINE / CASE STUDY</p><h4 id="loveline-case-title">A familiar way to say I care.</h4></div>
+            <div className="case-heading">
+              <p className="kicker">LOVELINE / CASE STUDY</p>
+              <h4 id="loveline-case-title">A familiar way to say I care.</h4>
+              <button className="case-art" type="button" aria-label="Open the full Text me when you get home poster"
+                onClick={event => open(featured, 1, event.currentTarget)}>
+                <span className="case-art-crop"><img src={phonePoster.image} alt="" loading="lazy" decoding="async"/></span>
+                <span className="case-art-caption"><span>Heart-shaped phone cord<br/><small>View full poster</small></span><ArrowUpRight size={18} aria-hidden="true"/></span>
+              </button>
+            </div>
             <dl className="case-notes">
               <div><dt>The brief</dt><dd>Show what a private messaging app can mean to two people who live far apart, without relying on a screenshot of the chat.</dd></div>
               <div><dt>The visual idea</dt><dd>“Text me when you get home” starts with something couples actually say. The phone cord curls into a heart. The Polaroids and sealed letter carry that same idea into shared memories and notes.</dd></div>

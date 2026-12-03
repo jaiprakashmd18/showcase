@@ -141,3 +141,20 @@ body:has(.viewer[open]) { overflow:hidden }
 }
 @media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
 @media (prefers-reduced-motion:reduce) { *,*::after,*::before { animation:none!important; transition:none!important; scroll-behavior:auto!important } }
+
+/* Case-study detail and the featured packaging piece. */
+.case-art { display:block; width:100%; max-width:26rem; margin-top:1rem; padding:0; text-align:left; background:var(--bg); border:1px solid var(--line); border-radius:.85rem; overflow:hidden }
+.case-art:hover { border-color:var(--acid) }
+.case-art-crop { display:block; aspect-ratio:1.8; overflow:hidden; background:#381623 }
+.case-art-crop img { width:100%; height:100%; object-fit:cover; object-position:center 74% }
+.case-art-caption { display:flex; align-items:center; justify-content:space-between; gap:.65rem; padding:.58rem .7rem; font-size:.76rem; font-weight:700; line-height:1.35 }
+.case-art-caption small { font-size:.69rem; font-weight:400; color:var(--muted) }
+.case-art-caption svg { flex:none; color:var(--acid) }
+.project-identities .art-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start }
+.art-tile-packaging { grid-column:1 / -1 }
+.art-tile-packaging .art-image { aspect-ratio:2.85; background:#373021 }
+.art-tile-packaging .art-image img { padding:.65rem }
+@media(max-width:700px) {
+  .project-identities .art-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+  .art-tile-packaging .art-image { aspect-ratio:2.55 }
+}
