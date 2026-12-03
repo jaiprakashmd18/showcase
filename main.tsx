@@ -5,12 +5,12 @@ import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
 type Piece = { image: string; title: string; label: string }
-type Series = { id: string; no: string; name: string; type: string; note: string; pieces: Piece[] }
+type Series = { id: string; name: string; type: string; note: string; pieces: Piece[] }
 type Current = { series: Series; index: number }
 const piece = (file: string, title: string, label: string): Piece => ({ image: "/art/" + file + ".webp", title, label })
 const series: Series[] = [
   {
-    id: "loveline", no: "01", name: "Loveline", type: "Brand campaign",
+    id: "loveline", name: "Loveline", type: "Brand campaign",
     note: "Five posters for a private messaging app for couples. The series moves from everyday check-ins to a darker seasonal concept.",
     pieces: [
       piece("loveline-space-for-two", "A little space for two", "Brand launch"),
@@ -21,7 +21,7 @@ const series: Series[] = [
     ],
   },
   {
-    id: "identities", no: "02", name: "Kitchen identities", type: "Branding & packaging",
+    id: "identities", name: "Kitchen identities", type: "Branding & packaging",
     note: "A mascot and wordmark for Orange Kitchen, plus identity and packaging work for NUGZAP.",
     pieces: [
       piece("orange-identity", "Orange Kitchen", "Mascot & wordmark"),
@@ -31,7 +31,7 @@ const series: Series[] = [
     ],
   },
   {
-    id: "campaigns", no: "03", name: "Campaign design", type: "Digital & print",
+    id: "campaigns", name: "Campaign design", type: "Digital & print",
     note: "Social formats for GlobalChat and a print flyer for software services.",
     pieces: [
       piece("global-poster", "GlobalChat", "Launch poster"),
@@ -40,7 +40,7 @@ const series: Series[] = [
     ],
   },
   {
-    id: "stationery", no: "04", name: "Wedding stationery", type: "Print",
+    id: "stationery", name: "Wedding stationery", type: "Print",
     note: "An invitation suite that brings a monogram, ceremony details, and an illustration together.",
     pieces: [
       piece("invitation-cover", "The invitation", "Monogram cover"),
@@ -49,8 +49,6 @@ const series: Series[] = [
     ],
   },
 ]
-
-const numbered = (n: number) => String(n).padStart(2, "0")
 
 function App() {
   const [current, setCurrent] = useState<Current | null>(null)
@@ -94,7 +92,7 @@ function App() {
           <a className="work-link" href="#work">See my work <ArrowDown size={16} aria-hidden="true"/></a>
         </div>
         <figure className="poster-desk">
-          <span className="desk-id" aria-hidden="true">JP / 01</span>
+          <span className="desk-id" aria-hidden="true">JP / PRINTS</span>
           <svg className="desk-mark" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 0v42M0 21h42M6 6l30 30M36 6 6 36" stroke="currentColor" strokeWidth="1.4" fill="none"/></svg>
           <div className="poster-stack">
             {[1, 2, 0].map((index, position) => {
@@ -110,11 +108,10 @@ function App() {
       </section>
 
       <section id="work" className="work-section" aria-labelledby="work-title">
-        <div className="section-line"><h2 id="work-title">Work index<span>.</span></h2><span className="kicker">04 PROJECTS / 15 PIECES</span></div>
+        <div className="section-line"><h2 id="work-title">Work index<span>.</span></h2></div>
         {series.map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
           <div className="project-info">
-            <div className="project-number" aria-hidden="true">{collection.no}</div>
-            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3><p>{collection.note}</p></div>
+            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3><p>{collection.note}</p>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}</div>
           </div>
           <div className="art-grid" style={{ "--columns": collection.pieces.length } as React.CSSProperties}>
             {collection.pieces.map((art, index) => <button key={art.image} className="art-tile" type="button"
@@ -123,14 +120,22 @@ function App() {
               <span className="art-meta"><span><small>{art.label}</small><strong>{art.title}</strong></span><ArrowUpRight size={16} aria-hidden="true"/></span>
             </button>)}
           </div>
+          {collection.id === "loveline" && <section id="loveline-case" className="case-study" aria-labelledby="loveline-case-title">
+            <div className="case-heading"><p className="kicker">LOVELINE / CASE STUDY</p><h4 id="loveline-case-title">A familiar way to say I care.</h4></div>
+            <dl className="case-notes">
+              <div><dt>The brief</dt><dd>Show what a private messaging app can mean to two people who live far apart, without relying on a screenshot of the chat.</dd></div>
+              <div><dt>The visual idea</dt><dd>“Text me when you get home” starts with something couples actually say. The phone cord curls into a heart. The Polaroids and sealed letter carry that same idea into shared memories and notes.</dd></div>
+              <div><dt>My role</dt><dd>I work on Loveline’s product direction, visual identity, and chat experience. This series translates that direction into five social posters.</dd></div>
+            </dl>
+          </section>}
         </article>)}
       </section>
 
       <section id="products" className="products" aria-labelledby="products-title">
-        <div className="section-line"><h2 id="products-title">On the web<span>.</span></h2><span className="kicker">02 DIGITAL PRODUCTS</span></div>
+        <div className="section-line"><h2 id="products-title">On the web<span>.</span></h2></div>
         <div className="product-list">
-          <article><p className="kicker">01 / PRIVATE MESSAGING</p><h3>Loveline</h3><p>I work on the visual identity, product direction, and chat experience for this app for long-distance couples.</p><a href="#loveline">See the campaign <ArrowUpRight size={15} aria-hidden="true"/></a></article>
-          <article><p className="kicker">02 / STUDY PROTOTYPE</p><h3>Medical Slide Tutor</h3><p>A prototype that turns lecture slides into plain-English explanations and revision notes.</p><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer">Open prototype <ArrowUpRight size={15} aria-hidden="true"/></a></article>
+          <article><p className="kicker">PRIVATE MESSAGING</p><h3>Loveline</h3><p>I work on the visual identity, product direction, and chat experience for this app for long-distance couples.</p><a href="#loveline">See the campaign <ArrowUpRight size={15} aria-hidden="true"/></a></article>
+          <article><p className="kicker">STUDY PROTOTYPE</p><h3>Medical Slide Tutor</h3><p>A prototype that turns lecture slides into plain-English explanations and revision notes.</p><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer">Open prototype <ArrowUpRight size={15} aria-hidden="true"/></a></article>
         </div>
       </section>
 
@@ -147,7 +152,7 @@ function App() {
       {current && selected && <figure className="viewer-inner">
         <div className="viewer-top"><div aria-live="polite"><small className="kicker">{current.series.name} / {selected.label}</small><figcaption id="viewer-title">{selected.title}</figcaption></div><button ref={close} type="button" aria-label="Close artwork" onClick={() => dialog.current?.close()}><X size={22}/></button></div>
         <img src={selected.image} alt={selected.title + " — " + selected.label}/>
-        <div className="viewer-actions"><button type="button" onClick={() => move(-1)} aria-label="Previous artwork"><ArrowLeft size={20}/></button><span>{numbered(current.index + 1)} / {numbered(current.series.pieces.length)}</span><button type="button" onClick={() => move(1)} aria-label="Next artwork"><ArrowRight size={20}/></button></div>
+        <div className="viewer-actions"><button type="button" onClick={() => move(-1)} aria-label="Previous artwork"><ArrowLeft size={20}/></button><span>{current.index + 1} of {current.series.pieces.length}</span><button type="button" onClick={() => move(1)} aria-label="Next artwork"><ArrowRight size={20}/></button></div>
       </figure>}
     </dialog>
   </>
