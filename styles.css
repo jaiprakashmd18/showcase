@@ -22,7 +22,6 @@ figure,h1,h2,h3,p { margin:0 }
 .masthead { display:flex; align-items:center; justify-content:space-between; gap:1rem; min-height:4.8rem; border-bottom:1px solid var(--line) }
 .brand { display:inline-flex; align-items:center; gap:.6rem; white-space:nowrap }
 .brand>span { display:grid; place-items:center; width:2.25rem; aspect-ratio:1; border-radius:.65rem; color:var(--bg); background:var(--acid); font-weight:800; letter-spacing:-.07em }
-.brand small,.kicker,.desk-id,.poster-desk figcaption,.site-footer,.art-meta small,.viewer-actions>span { font-family:var(--mono); font-size:.68rem; letter-spacing:.08em }
 .brand small { color:var(--muted) }
 .masthead nav { display:flex; align-items:center; gap:clamp(.6rem,3vw,1.8rem) }
 .masthead nav a,.site-footer a { display:inline-flex; align-items:center; min-height:2.75rem; gap:.3rem; font-size:.85rem }
@@ -71,19 +70,6 @@ h1>span { display:block }
 .case-notes dd { margin:0; color:var(--muted); font-size:.87rem; line-height:1.55; max-width:60ch }
 @media(max-width:700px) { .case-study { grid-template-columns:1fr } }
 @media(max-width:420px) { .case-notes>div { grid-template-columns:1fr; gap:.22rem } }
-.art-grid { display:grid; grid-template-columns:repeat(var(--columns),minmax(0,1fr)); gap:clamp(.45rem,1.35vw,1rem) }
-.art-tile { display:block; min-width:0; text-align:left; border:0; background:none; padding:0; border-radius:.85rem }
-.art-image { display:block; width:100%; overflow:hidden; aspect-ratio:1.08; border-radius:.85rem; background:#2d2923; transition:box-shadow .16s }
-.art-image img { width:100%; height:100%; object-fit:contain; padding:.45rem }
-.project-loveline .art-image { aspect-ratio:4/5; background:#2a1121 }
-.project-loveline .art-image img { padding:0 }
-.project-stationery .art-image { background:#302824 }
-.art-tile:hover .art-image,.art-tile:focus-visible .art-image { box-shadow:0 0 0 1px var(--acid) }
-.art-meta { display:flex; justify-content:space-between; gap:.25rem; align-items:start; padding:.56rem .05rem .15rem }
-.art-meta span { min-width:0 }
-.art-meta small { display:block; font-size:.58rem; text-transform:uppercase; color:var(--muted); line-height:1.35; margin-bottom:.22rem; overflow-wrap:anywhere }
-.art-meta strong { display:block; font-size:.81rem; line-height:1.26; font-weight:700; overflow-wrap:anywhere }
-.art-meta svg { flex:none; color:var(--acid); width:.86rem }
 .product-list { display:grid; grid-template-columns:1fr 1fr; gap:.85rem; margin-top:1rem }
 .product-list article { background:var(--panel); border:1px solid var(--line); padding:clamp(1.1rem,3vw,2rem); border-radius:1.15rem }
 .product-list .kicker { color:var(--acid); margin-bottom:.55rem }
@@ -120,10 +106,6 @@ body:has(.viewer[open]) { overflow:hidden }
   h1>span { display:inline-block }
   .intro { margin-block:.85rem .7rem }
   .poster-desk { width:min(100%,31rem) }
-  .art-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .project-loveline .art-tile:first-child { grid-column:1 / -1 }
-  .project-loveline .art-tile:first-child .art-image { aspect-ratio:1.16; display:grid; place-items:center; background:#341725 }
-  .project-loveline .art-tile:first-child .art-image img { object-fit:contain }
   .product-list,.about { grid-template-columns:1fr }
 }
 @media (max-width:390px) {
@@ -150,11 +132,33 @@ body:has(.viewer[open]) { overflow:hidden }
 .case-art-caption { display:flex; align-items:center; justify-content:space-between; gap:.65rem; padding:.58rem .7rem; font-size:.76rem; font-weight:700; line-height:1.35 }
 .case-art-caption small { font-size:.69rem; font-weight:400; color:var(--muted) }
 .case-art-caption svg { flex:none; color:var(--acid) }
-.project-identities .art-grid { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start }
-.art-tile-packaging { grid-column:1 / -1 }
-.art-tile-packaging .art-image { aspect-ratio:2.85; background:#373021 }
-.art-tile-packaging .art-image img { padding:.65rem }
 @media(max-width:700px) {
-  .project-identities .art-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .art-tile-packaging .art-image { aspect-ratio:2.55 }
+}
+
+.swipe-hint { margin:.75rem 0 0; color:var(--muted); font-size:.83rem }
+.swipe-gallery { min-width:0 }
+.swipe-track { display:grid; position:relative; grid-auto-flow:column; grid-auto-columns:85%; gap:.68rem; padding:0; margin:0; list-style:none; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; border-radius:.9rem }
+.swipe-track::-webkit-scrollbar { display:none }
+.swipe-slide { min-width:0; scroll-snap-align:start; scroll-snap-stop:always }
+.swipe-art { position:relative; display:block; width:100%; height:clamp(13.5rem,34vw,29rem); padding:.65rem; border:0; overflow:hidden; border-radius:.9rem; background:#2e2922; touch-action:pan-x pan-y }
+.swipe-art:focus-visible { outline-offset:-4px }
+.swipe-art img { width:100%; height:100%; object-fit:contain; pointer-events:none; user-select:none }
+.project-loveline .swipe-art { background:#321823 }
+.project-identities .swipe-slide:first-child .swipe-art { background:#3b2e25 }
+.project-stationery .swipe-art { background:#362c28 }
+.swipe-expand { position:absolute; top:.65rem; right:.65rem; display:grid; place-items:center; width:2rem; aspect-ratio:1; border-radius:50%; color:var(--acid); background:var(--bg) }
+.swipe-controls { display:flex; align-items:center; gap:.65rem; padding-top:.6rem }
+.swipe-caption { flex:1; font-weight:700; font-size:.84rem; line-height:1.25 }
+.swipe-progress,.swipe-arrows { display:flex; align-items:center; gap:.22rem }
+.swipe-dot { display:grid; place-items:center; width:1.15rem; height:2.75rem; border:0; padding:0; background:none; border-radius:.2rem }
+.swipe-dot span { width:.78rem; height:3px; border-radius:6px; background:var(--line) }
+.swipe-dot[aria-pressed="true"] span { background:var(--acid) }
+.swipe-arrows button { display:grid; place-items:center; width:2.75rem; height:2.75rem; border-radius:50%; border:1px solid var(--line); background:var(--panel); color:var(--acid) }
+.swipe-arrows button[aria-disabled="true"] { color:var(--muted); opacity:.45 }
+@media(max-width:700px) {
+  .swipe-track { grid-auto-columns:86% }
+  .swipe-art { height:clamp(13rem,68vw,24rem) }
+  .swipe-controls { flex-wrap:wrap; justify-content:space-between; gap:.22rem .5rem }
+  .swipe-caption { flex:1 0 100%; padding-block:.3rem }
+  .swipe-dot { width:1.5rem }
 }

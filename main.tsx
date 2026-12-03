@@ -5,13 +5,12 @@ import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
 type Piece = { image: string; title: string; label: string }
-type Series = { id: string; name: string; type: string; note: string; pieces: Piece[] }
+type Series = { id: string; name: string; type: string; pieces: Piece[] }
 type Current = { series: Series; index: number }
 const piece = (file: string, title: string, label: string): Piece => ({ image: "/art/" + file + ".webp", title, label })
 const series: Series[] = [
   {
     id: "loveline", name: "Loveline", type: "Brand campaign",
-    note: "Five posters for a private messaging app for couples. The series moves from everyday check-ins to a darker seasonal concept.",
     pieces: [
       piece("loveline-space-for-two", "A little space for two", "Brand launch"),
       piece("loveline-get-home", "Text me when you get home", "Everyday rituals"),
@@ -22,7 +21,6 @@ const series: Series[] = [
   },
   {
     id: "identities", name: "Kitchen identities", type: "Branding & packaging",
-    note: "A mascot and wordmark for Orange Kitchen, plus identity and packaging work for NUGZAP.",
     pieces: [
       piece("nugzap-label", "NUGZAP Foods", "Groundnut oil packaging"),
       piece("orange-identity", "Orange Kitchen", "Mascot & wordmark"),
@@ -32,7 +30,6 @@ const series: Series[] = [
   },
   {
     id: "campaigns", name: "Campaign design", type: "Digital & print",
-    note: "Social formats for GlobalChat and a print flyer for software services.",
     pieces: [
       piece("global-poster", "GlobalChat", "Launch poster"),
       piece("global-story", "GlobalChat", "Instagram story"),
@@ -41,7 +38,6 @@ const series: Series[] = [
   },
   {
     id: "stationery", name: "Wedding stationery", type: "Print",
-    note: "An invitation suite that brings a monogram, ceremony details, and an illustration together.",
     pieces: [
       piece("invitation-cover", "The invitation", "Monogram cover"),
       piece("invitation-details", "The celebration", "Ceremony details"),
@@ -49,6 +45,69 @@ const series: Series[] = [
     ],
   },
 ]
+
+function SwipeGallery({ collection, onOpen }: {
+  collection: Series
+  onOpen: (collection: Series, index: number, button: HTMLButtonElement) => void
+}) {
+  const track = useRef<HTMLOListElement>(null)
+  const [active, setActive] = useState(0)
+  const length = collection.pieces.length
+
+  function go(index: number) {
+    const scroller = track.current
+    if (!scroller || index < 0 || index >= length) return
+    const slide = scroller.children[index] as HTMLElement
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    scroller.scrollTo({ left: slide.offsetLeft, behavior: reduced ? "instant" : "smooth" })
+  }
+
+  function sync() {
+    const scroller = track.current
+    if (!scroller) return
+    const x = scroller.scrollLeft
+    if (x >= scroller.scrollWidth - scroller.clientWidth - 2 && x > 0) {
+      setActive(length - 1)
+      return
+    }
+    let closest = 0
+    let distance = Infinity
+    for (let i = 0; i < length; i++) {
+      const next = Math.abs((scroller.children[i] as HTMLElement).offsetLeft - x)
+      if (next < distance) { closest = i; distance = next }
+    }
+    setActive(closest)
+  }
+
+  return <div className="swipe-gallery">
+    <ol ref={track} className="swipe-track" aria-label={collection.name + " artwork. Use the arrow keys to browse."}
+      tabIndex={0} onScroll={sync} onKeyDown={event => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault()
+          go(active + (event.key === "ArrowRight" ? 1 : -1))
+        }
+      }}>
+      {collection.pieces.map((art, index) => <li key={art.image} className="swipe-slide">
+        <button className="swipe-art" type="button" aria-label={`View ${art.title} — ${art.label}`}
+          onClick={event => onOpen(collection, index, event.currentTarget)}>
+          <img src={art.image} alt="" draggable={false} loading="lazy" decoding="async"/>
+          <span className="swipe-expand" aria-hidden="true"><ArrowUpRight size={19}/></span>
+        </button>
+      </li>)}
+    </ol>
+    <div className="swipe-controls">
+      <span className="swipe-caption" aria-live="polite">{collection.pieces[active].title}</span>
+      <div className="swipe-progress" aria-label={"Choose a piece from " + collection.name}>
+        {collection.pieces.map((art, index) => <button type="button" key={art.image} className="swipe-dot"
+          aria-label={`Go to ${art.title} — ${art.label}`} aria-pressed={active === index} onClick={() => go(index)}><span/></button>)}
+      </div>
+      <div className="swipe-arrows">
+        <button type="button" aria-label={"Previous in " + collection.name} aria-disabled={active === 0} onClick={() => go(active - 1)}><ArrowLeft size={19}/></button>
+        <button type="button" aria-label={"Next in " + collection.name} aria-disabled={active === length - 1} onClick={() => go(active + 1)}><ArrowRight size={19}/></button>
+      </div>
+    </div>
+  </div>
+}
 
 function App() {
   const [current, setCurrent] = useState<Current | null>(null)
@@ -110,17 +169,12 @@ function App() {
 
       <section id="work" className="work-section" aria-labelledby="work-title">
         <div className="section-line"><h2 id="work-title">Work index<span>.</span></h2></div>
+        <p className="swipe-hint">Swipe through the work. Tap any piece to see it full size.</p>
         {series.map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
           <div className="project-info">
-            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3><p>{collection.note}</p>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}</div>
+            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}</div>
           </div>
-          <div className="art-grid" style={{ "--columns": collection.pieces.length } as React.CSSProperties}>
-            {collection.pieces.map((art, index) => <button key={art.image} className={collection.id === "identities" && index === 0 ? "art-tile art-tile-packaging" : "art-tile"} type="button"
-              aria-label={`View ${art.title} — ${art.label}`} onClick={event => open(collection, index, event.currentTarget)}>
-              <span className="art-image"><img src={art.image} alt="" loading="lazy" decoding="async"/></span>
-              <span className="art-meta"><span><small>{art.label}</small><strong>{art.title}</strong></span><ArrowUpRight size={16} aria-hidden="true"/></span>
-            </button>)}
-          </div>
+          <SwipeGallery collection={collection} onOpen={open}/>
           {collection.id === "loveline" && <section id="loveline-case" className="case-study" aria-labelledby="loveline-case-title">
             <div className="case-heading">
               <p className="kicker">LOVELINE / CASE STUDY</p>
