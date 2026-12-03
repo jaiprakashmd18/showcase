@@ -29,6 +29,15 @@ const series: Series[] = [
     ],
   },
   {
+    id: "zara-datacenter", name: "Zara Datacenter", type: "Brand identity & recruitment",
+    pieces: [
+      piece("zdc-interns-required", "Interns Required", "Recruitment poster"),
+      piece("zdc-brand-identity", "Zara Datacenter", "Brand identity"),
+      piece("zdc-internship", "Open for Internship", "Social announcement"),
+      piece("webistzu-logo", "Webistzu", "Logo design"),
+    ],
+  },
+  {
     id: "campaigns", name: "Campaign design", type: "Digital & print",
     pieces: [
       piece("global-poster", "GlobalChat", "Launch poster"),
