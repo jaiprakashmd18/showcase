@@ -6,4 +6,4 @@ Run npm install and npm run dev. npm run build type-checks and produces dist for
 
 Reusable components live in components/ui, matching the @/components/ui alias and components.json. Global styles live in styles.css. Add shadcn components with npx shadcn@latest add <component>.
 
-The folder is a portfolio adaptation of the supplied reference using CSS transitions, keyboard-accessible controls, and full-size artwork dialogs. The Canvas2D visual implements the supplied active mosaic, wave, brightness, contrast, bloom, and vignette settings using GlobalChat artwork. Inactive editor modes are not implemented.
+The work archive uses native disclosure controls and a keyboard-accessible artwork viewer. Thumbnails load lazily and the hero uses a static image to avoid a continuous canvas render loop.

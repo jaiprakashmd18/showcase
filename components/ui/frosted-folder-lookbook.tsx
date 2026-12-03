@@ -1,25 +1,61 @@
-"use client"
 import * as React from "react"
-import { Paperclip, X } from "lucide-react"
-export type FolderSheet = {image:string;alt?:string;code?:string;title:string;detail?:string}
-export type FrostedFolderLookbookProps = {title?:string;subtitle?:string;line?:string;footer?:string;wordmark?:string;sheets?:FolderSheet[];openLabel?:string;closeLabel?:string;tint?:string;paper?:string;background?:string;defaultOpen?:boolean;onOpenChange?:(open:boolean)=>void;height?:string;className?:string}
-/** Portfolio adaptation of the supplied frosted folder, with full-size artwork viewing. */
-export function FrostedFolderLookbook({title="Selected work",subtitle="",line="",footer="Design archive",wordmark="Jai",sheets=[],openLabel="Open collection",closeLabel="Close collection",tint="#62c8d4",paper="#f3f7f9",background="#111815",defaultOpen=false,onOpenChange,height="620px",className=""}:FrostedFolderLookbookProps){
- const [open,setOpen]=React.useState(defaultOpen)
- const [selected,setSelected]=React.useState<FolderSheet|null>(null)
- const dialog=React.useRef<HTMLDialogElement>(null)
- const stage=React.useRef<HTMLDivElement>(null)
- const toggle=()=>{setOpen(!open);onOpenChange?.(!open)}
- React.useEffect(()=>{if(selected)dialog.current?.showModal()},[selected])
- return <div ref={stage} className={'folder-stage '+(open?'is-open ':'')+className} style={{"--tint":tint,"--paper":paper,background,minHeight:height} as React.CSSProperties} onPointerMove={e=>{if(e.pointerType!=="mouse"||matchMedia("(prefers-reduced-motion: reduce)").matches)return;const r=e.currentTarget.getBoundingClientRect();e.currentTarget.style.setProperty("--tilt",((e.clientX-r.left)/r.width*8-4)+"deg")}} onPointerLeave={()=>stage.current?.style.setProperty("--tilt","0deg")}>
- <div className="folder-object">
- <div className="folder-back"/>
- <div className="prints">{sheets.slice(0,4).map((sheet,i)=><button key={sheet.image} className="print" style={{"--i":i,"--col":i%2,"--row":Math.floor(i/2)} as React.CSSProperties} disabled={!open} onClick={()=>setSelected(sheet)} aria-label={'View '+sheet.title}><img src={sheet.image} alt={sheet.alt||sheet.title} loading="lazy"/><span>{sheet.title}</span><small>{sheet.detail}</small></button>)}</div>
- <button className="folder-cover" onClick={toggle} aria-expanded={open} tabIndex={open?-1:0}><Paperclip className="paperclip" aria-hidden="true"/><div><h3>{title}</h3><p>{subtitle}</p><p>{line}</p></div><footer><span>{footer}</span><em>{wordmark}</em></footer></button>
- <div className="binder" aria-hidden="true"/>
- </div>
- <button className="folder-toggle" aria-expanded={open} onClick={toggle}>{open?closeLabel:openLabel}</button>
- <dialog ref={dialog} className="art-dialog" onClose={()=>setSelected(null)} onClick={e=>{if(e.target===e.currentTarget)dialog.current?.close()}}><button onClick={()=>dialog.current?.close()} aria-label="Close artwork"><X/></button>{selected&&<><img src={selected.image} alt={selected.alt||selected.title}/><p>{selected.title}</p></>}</dialog>
- </div>
+import { ArrowUpRight, Folder, Minus, Plus, X } from "lucide-react"
+
+export type FolderSheet = { image: string; alt?: string; code?: string; title: string; detail?: string }
+type Props = {
+  index: string
+  title: string
+  subtitle: string
+  tint: string
+  sheets: FolderSheet[]
+  defaultOpen?: boolean
 }
-export default FrostedFolderLookbook
+
+export function FrostedFolderLookbook({ index, title, subtitle, tint, sheets, defaultOpen = false }: Props) {
+  const id = React.useId()
+  const [selected, setSelected] = React.useState<FolderSheet | null>(null)
+  const dialog = React.useRef<HTMLDialogElement>(null)
+  const trigger = React.useRef<HTMLButtonElement | null>(null)
+
+  React.useLayoutEffect(() => {
+    const el = dialog.current
+    if (selected && el && !el.open) el.showModal()
+  }, [selected])
+
+  return <article className="collection" style={{ "--tint": tint } as React.CSSProperties}>
+    <details open={defaultOpen || undefined}>
+      <summary>
+        <span className="collection-no">{index}</span>
+        <span className="collection-icon" aria-hidden="true"><Folder size={22} strokeWidth={1.4}/></span>
+        <span className="collection-title">
+          <span>{title}</span>
+          <small>{subtitle}</small>
+        </span>
+        <span className="collection-count">{String(sheets.length).padStart(2, "0")} pieces</span>
+        <span className="collection-toggle" aria-hidden="true"><Plus size={19}/><Minus size={19}/></span>
+      </summary>
+      <div className="work-grid">
+        {sheets.map(sheet => <button key={sheet.image} type="button" className="work-card"
+          aria-label={`View ${sheet.title}, ${sheet.detail ?? "artwork"}`}
+          onClick={event => { trigger.current = event.currentTarget; setSelected(sheet) }}>
+          <span className="work-image"><img src={sheet.image} alt={sheet.alt ?? ""} loading="lazy" decoding="async"/></span>
+          <span className="work-caption">
+            <span><strong>{sheet.title}</strong><small>{sheet.detail}</small></span>
+            <ArrowUpRight size={17} aria-hidden="true"/>
+          </span>
+        </button>)}
+      </div>
+    </details>
+    <dialog ref={dialog} className="art-dialog" aria-labelledby={id}
+      onClose={() => { setSelected(null); trigger.current?.focus({ preventScroll: true }) }}
+      onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}>
+      {selected && <figure>
+        <div className="art-dialog-top">
+          <figcaption id={id}><strong>{selected.title}</strong><small>{selected.detail}</small></figcaption>
+          <button autoFocus type="button" onClick={() => dialog.current?.close()} aria-label="Close artwork"><X size={22}/></button>
+        </div>
+        <img src={selected.image} alt={selected.alt ?? [selected.title, selected.detail].filter(Boolean).join(" · ")}/>
+      </figure>}
+    </dialog>
+  </article>
+}
