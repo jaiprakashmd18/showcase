@@ -202,20 +202,20 @@ function App() {
             </dl>
           </section>}
         </article>)}
-      </section>
 
-      <section id="edu-gradient" className="products" aria-labelledby="edu-gradient-title">
-        <div className="section-line"><h2 id="edu-gradient-title">Edu Gradient<span>.</span></h2></div>
-        <article className="reference-brochure">
-          <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer" aria-label="Open Cornerstone reference brochure PDF">
-            <img src="/art/cornerstone-reference.webp" alt="Preview of the Cornerstone brochure by Skyline Construction" loading="lazy"/>
-          </a>
-          <div><p className="kicker">REFERENCE BROCHURE / 25 PAGES</p><h3>Cornerstone</h3>
-          <p>A brochure reference for my Edu Gradient interview, included for discussion of layout, typography, and visual presentation.</p>
-          <p className="reference-credit">© 2021 Skyline Construction. Reference material.</p>
-          <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer">Open full brochure <ArrowUpRight size={15} aria-hidden="true"/></a>
-          </div>
-        </article>
+        <section id="edu-gradient" aria-labelledby="edu-gradient-title">
+          <div className="section-line"><h2 id="edu-gradient-title">Brochure design<span>.</span></h2></div>
+          <article id="skyline-brochure" className="reference-brochure">
+            <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer" aria-label="Open the Cornerstone brochure PDF">
+              <img src="/art/cornerstone-reference.webp" alt="Cover of the Cornerstone brochure for Skyline Construction" loading="lazy"/>
+            </a>
+            <div><p className="kicker">PRINT DESIGN / 25 PAGES</p><h3>Cornerstone for Skyline Construction</h3>
+            <p>I designed this brochure while working part-time at IVB.</p>
+            <p className="reference-credit">© 2021 Skyline Construction.</p>
+            <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer">Open full brochure <ArrowUpRight size={15} aria-hidden="true"/></a>
+            </div>
+          </article>
+        </section>
       </section>
 
       <section id="products" className="products" aria-labelledby="products-title">
