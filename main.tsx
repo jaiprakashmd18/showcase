@@ -204,6 +204,20 @@ function App() {
         </article>)}
       </section>
 
+      <section id="edu-gradient" className="products" aria-labelledby="edu-gradient-title">
+        <div className="section-line"><h2 id="edu-gradient-title">Edu Gradient<span>.</span></h2></div>
+        <article className="reference-brochure">
+          <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer" aria-label="Open Cornerstone reference brochure PDF">
+            <img src="/art/cornerstone-reference.webp" alt="Preview of the Cornerstone brochure by Skyline Construction" loading="lazy"/>
+          </a>
+          <div><p className="kicker">REFERENCE BROCHURE / 25 PAGES</p><h3>Cornerstone</h3>
+          <p>A brochure reference for my Edu Gradient interview, included for discussion of layout, typography, and visual presentation.</p>
+          <p className="reference-credit">© 2021 Skyline Construction. Reference material.</p>
+          <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer">Open full brochure <ArrowUpRight size={15} aria-hidden="true"/></a>
+          </div>
+        </article>
+      </section>
+
       <section id="products" className="products" aria-labelledby="products-title">
         <div className="section-line"><h2 id="products-title">On the web<span>.</span></h2></div>
         <div className="product-list">

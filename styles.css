@@ -162,3 +162,10 @@ body:has(.viewer[open]) { overflow:hidden }
   .swipe-caption { flex:1 0 100%; padding-block:.3rem }
   .swipe-dot { width:1.5rem }
 }
+
+.reference-brochure { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:32px; align-items:center; margin-top:32px; }
+.reference-brochure img { display:block; width:100%; height:auto; border-radius:16px; }
+.reference-brochure h3 { font-size:30px; margin:12px 0; }
+.reference-brochure p { line-height:1.7; }
+.reference-credit { font-size:14px; opacity:.75; }
+@media(max-width:700px) { .reference-brochure {grid-template-columns:1fr;} }
