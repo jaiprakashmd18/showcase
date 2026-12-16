@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X } from "luci
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
+const onePageUrl = "/documents/jai-prakash-portfolio.pdf"
 const brochureUrl = "/documents/edu-gradient-cornerstone-reference.pdf"
 const orangeKitchenUrl = "https://orange-kitchen-lemon.vercel.app/"
 const smartWallsUrl = "https://smart-walls.vercel.app/"
@@ -200,12 +201,23 @@ function App() {
       </section>
 
       <section id="work" className="selected-work" aria-labelledby="work-title">
-        <div className="section-line"><h2 id="work-title">Selected work<span>.</span></h2><a className="editor-link" href="#archive">Work archive <ArrowDown size={16} aria-hidden="true"/></a></div>
+        <div className="section-line"><h2 id="work-title">Selected work<span>.</span></h2><a className="editor-link" href="#archive">Project index <ArrowDown size={16} aria-hidden="true"/></a></div>
         <article id="smart-walls" className="feature feature-smart">
           <div className="feature-copy"><p className="kicker">PRINT &amp; WEB</p><h3>Smart Walls</h3><p>I designed the business card and built the site for a construction and interiors studio. The card’s QR leads to the website, where visitors can explore an interactive 3D material studio.</p>
-            <div className="feature-links"><a className="editor-link" href={smartWallsUrl} target="_blank" rel="noreferrer">Visit Smart Walls <ArrowUpRight size={16} aria-hidden="true"/></a><a className="editor-link" href={smartWallsUrl + "#experience"} target="_blank" rel="noreferrer">Try the 3D room <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+            <div className="feature-links"><a className="editor-link" href={smartWallsUrl} target="_blank" rel="noreferrer">Visit Smart Walls <ArrowUpRight size={16} aria-hidden="true"/></a><a className="editor-link" href={smartWallsUrl + "#experience"} target="_blank" rel="noreferrer">Try the 3D room <ArrowUpRight size={16} aria-hidden="true"/></a><a className="editor-link" href="#smart-walls-case">See the case study <ArrowDown size={16} aria-hidden="true"/></a></div>
           </div>
           <SwipeGallery collection={smartWalls} onOpen={open}/>
+          <section id="smart-walls-case" className="smart-case" aria-labelledby="smart-case-title">
+            <p className="kicker">SMART WALLS / MINI CASE STUDY</p>
+            <h4 id="smart-case-title">From a card to a room you can explore.</h4>
+            <p>I wanted the card to do more than share a number. The QR leads to a site that carries over the card’s warm palette and lets visitors compare room finishes.</p>
+            <ol className="case-flow">
+              <li><button type="button" className="case-step-art" aria-label="Enlarge the business card" onClick={event => open(smartWalls, 0, event.currentTarget)}><img src={smartWalls.pieces[0].image} alt="" loading="lazy"/></button><strong>The card</strong><span>Warm paper and an architectural line drawing.</span></li>
+              <li><a className="case-step-art case-step-qr" href={smartWallsUrl} aria-label="Open the same site as the QR code" target="_blank" rel="noreferrer"><img src="/art/smart-walls-case-qr.svg" alt="Scannable QR for smart-walls.vercel.app" loading="lazy"/></a><strong>The QR</strong><span>Scan it to open the site directly.</span></li>
+              <li><a className="case-step-art" href={smartWallsUrl} aria-label="Open the Smart Walls homepage" target="_blank" rel="noreferrer"><img src="/art/smart-walls-web.webp" alt="Warm interior from the Smart Walls homepage" loading="lazy"/></a><strong>The website</strong><span>The card’s palette carries over to the homepage.</span></li>
+              <li><a className="case-step-art case-step-room" href={smartWallsUrl + "#experience"} aria-label="Open the interactive material studio" target="_blank" rel="noreferrer"><svg viewBox="0 0 120 90" aria-hidden="true"><path d="M60 7 110 30v38L60 87 10 68V30Z" fill="#dac5a9" stroke="#283b30" strokeWidth="2"/><path d="M10 30 60 52l50-22M60 52v35M60 7v26" fill="none" stroke="#283b30" strokeWidth="2"/><path d="M28 53 49 44l18 8-23 10Z" fill="#775946"/><path d="M69 59 88 51l12 6-18 8v8l-13-6Z" fill="#89927b"/></svg></a><strong>The 3D room</strong><span>Rotate the room and compare Walnut, Sand, and Olive.</span></li>
+            </ol>
+          </section>
         </article>
         <article id="loveline" className="feature feature-love">
           <div className="feature-copy"><p className="kicker">PRODUCT &amp; CAMPAIGN</p><h3>Loveline</h3><p>A private space for long-distance couples. I work on the visual identity, product direction and chat experience. The campaign starts with something people actually say: “Text me when you get home.”</p>
@@ -233,7 +245,25 @@ function App() {
         </section>
       </section>
 
-      <details id="archive" className="archive work-section">
+      <section id="archive" className="project-index work-section" aria-labelledby="project-index-title">
+        <div className="section-line"><h2 id="project-index-title">Project index<span>.</span></h2><a className="editor-link" href={onePageUrl} target="_blank" rel="noreferrer">Open one-page PDF <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+        <p className="swipe-hint">Open a project by name, or browse the full galleries below.</p>
+        <ul className="index-grid">
+          <li><a href="#smart-walls"><strong>Smart Walls</strong><span>Print &amp; web</span><ArrowUpRight size={18} aria-hidden="true"/></a></li>
+          <li><a href="#loveline"><strong>Loveline</strong><span>Product &amp; campaign</span><ArrowUpRight size={18} aria-hidden="true"/></a></li>
+          <li><a href="#skyline-brochure"><strong>Cornerstone</strong><span>Editorial design</span><ArrowUpRight size={18} aria-hidden="true"/></a></li>
+          {[
+            {label:"GlobalChat", detail:"Launch poster", gallery:"campaigns", item:0},
+            {label:"Webistzu", detail:"Logo design", gallery:"zara-datacenter", item:3},
+            {label:"Orange Kitchen", detail:"Brand identity", gallery:"identities", item:1},
+            {label:"NUGZAP", detail:"Packaging design", gallery:"identities", item:0},
+            {label:"Zara Datacenter", detail:"Brand identity", gallery:"zara-datacenter", item:1},
+            {label:"Wedding stationery", detail:"Print design", gallery:"stationery", item:0},
+            {label:"Software services", detail:"Print flyer", gallery:"campaigns", item:2},
+          ].map(({label,detail,gallery,item}) => <li key={label}><button type="button" onClick={event => {const collection = series.find(x => x.id === gallery); if (collection) open(collection,item,event.currentTarget)}}><strong>{label}</strong><span>{detail}</span><ArrowUpRight size={18} aria-hidden="true"/></button></li>)}
+          <li><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer"><strong>Medical Slide Tutor</strong><span>Study prototype</span><ArrowUpRight size={18} aria-hidden="true"/></a></li>
+        </ul>
+      <details id="archive-galleries" className="archive">
         <summary><span>Work archive<span className="name-dot">.</span></span><span className="archive-action">Browse more work <ArrowDown size={17} aria-hidden="true"/></span></summary>
         <p className="swipe-hint">Swipe through the galleries, or use the arrow buttons. Select a piece to see it full size.</p>
         {series.slice(2).map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
@@ -252,13 +282,14 @@ function App() {
         </div>
       </section>
       </details>
+      </section>
 
       <section id="about" className="about" aria-labelledby="about-title">
         <div><p className="kicker">ABOUT / JAI PRAKASH M D</p><h2 id="about-title">Hi, I’m Jai<span>.</span></h2></div>
         <div><p>I’m a medical student in Tbilisi. Outside class, I like making visual work and building the websites it lives on.</p><a href={github}>Find me on GitHub <ArrowUpRight size={16} aria-hidden="true"/></a></div>
       </section>
       <section id="contact" className="products" aria-labelledby="contact-title">
-        <div className="section-line"><h2 id="contact-title">Get in touch<span>.</span></h2></div>
+        <div className="section-line"><h2 id="contact-title">Get in touch<span>.</span></h2><a className="editor-link" href={onePageUrl} target="_blank" rel="noreferrer">Open one-page PDF <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         <address className="contact-links">
           <a href="mailto:Jaiprakashmdofficial@gmail.com"><span className="kicker">Email</span>Jaiprakashmdofficial@gmail.com</a>
           <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><span className="kicker">Instagram</span>@jaiprakashmd</a>
