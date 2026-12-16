@@ -4,6 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X } from "luci
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
+const brochureUrl = "/documents/edu-gradient-cornerstone-reference.pdf"
 const orangeKitchenUrl = "https://orange-kitchen-lemon.vercel.app/"
 const smartWallsUrl = "https://smart-walls.vercel.app/"
 type Piece = { image: string; title: string; label: string }
@@ -138,9 +139,10 @@ function App() {
   const dialog = useRef<HTMLDialogElement>(null)
   const close = useRef<HTMLButtonElement>(null)
   const trigger = useRef<HTMLButtonElement | null>(null)
+  const [deskView, setDeskView] = useState<"print" | "web">("print")
   const selected = current?.series.pieces[current.index]
   const featured = series[0]
-  const phonePoster = featured.pieces[1]
+  const smartWalls = series[1]
 
   useLayoutEffect(() => {
     if (current && dialog.current && !dialog.current.open) {
@@ -170,67 +172,76 @@ function App() {
     <main className="frame">
       <section className="hero" aria-labelledby="name">
         <div className="hero-copy">
-          <p className="kicker"><span className="live-mark"/> DESIGN & CODE / TBILISI</p>
-          <h1 id="name">Jai <span>Prakash<span className="name-dot">.</span></span></h1>
-          <p className="intro">I make posters, brand identities, and websites.</p>
-          <a className="work-link" href="#work">See my work <ArrowDown size={16} aria-hidden="true"/></a>
+          <p className="kicker"><span className="live-mark"/> JAI PRAKASH M D / TBILISI</p>
+          <h1 id="name">Designed <span>&amp; built<span className="name-dot">.</span></span></h1>
+          <p className="intro">I design brands and build the websites they live on.</p>
+          <a className="work-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true"/></a>
         </div>
-        <figure className="poster-desk">
-          <span className="desk-id" aria-hidden="true">JP / PRINTS</span>
-          <svg className="desk-mark" viewBox="0 0 42 42" aria-hidden="true"><path d="M21 0v42M0 21h42M6 6l30 30M36 6 6 36" stroke="currentColor" strokeWidth="1.4" fill="none"/></svg>
-          <div className="poster-stack">
-            {[1, 2, 0].map((index, position) => {
-              const art = featured.pieces[index]
-              return <button key={art.image} className={`desk-poster desk-poster-${position}`} type="button"
-                aria-label={`Preview ${art.title}`} onClick={event => open(featured, index, event.currentTarget)}>
-                <img src={art.image} alt="" width={1000} height={1250} decoding="async" fetchPriority={index === 0 ? "high" : undefined}/>
-              </button>
-            })}
+        <figure className="design-desk">
+          <div className="desk-toolbar">
+            <span className="kicker">ON THE DESK / SMART WALLS</span>
+            <div className="desk-switch" role="group" aria-label="Smart Walls preview">
+              <button type="button" aria-pressed={deskView === "print"} onClick={() => setDeskView("print")}>Print</button>
+              <button type="button" aria-pressed={deskView === "web"} onClick={() => setDeskView("web")}>Web</button>
+            </div>
           </div>
-          <figcaption><span>ON THE DESK / LOVELINE</span><a href="#loveline">See the series <ArrowUpRight size={15} aria-hidden="true"/></a></figcaption>
+          <div className="desk-stage">
+            <a className={`desk-browser ${deskView === "web" ? "desk-front" : ""}`} href={smartWallsUrl} target="_blank" rel="noreferrer" aria-label="Open the Smart Walls website">
+              <span className="browser-bar"><i aria-hidden="true"/><span>smart-walls.vercel.app</span></span>
+              <span className="browser-preview"><span className="browser-brand">Smart Walls</span><span className="browser-title">A little more space.<br/>A lot more soul.</span></span>
+            </a>
+            <button className={`desk-print ${deskView === "print" ? "desk-front" : ""}`} type="button" aria-label="Enlarge the Smart Walls business card"
+              onClick={event => open(smartWalls, 0, event.currentTarget)}>
+              <img src={smartWalls.pieces[0].image} alt="" decoding="async" fetchPriority="high"/>
+            </button>
+          </div>
+          <figcaption className="desk-caption"><span aria-live="polite">{deskView === "print" ? "Business card" : "Website preview"}</span><a href="#smart-walls">See the project <ArrowUpRight size={16} aria-hidden="true"/></a></figcaption>
         </figure>
       </section>
 
-      <section id="work" className="work-section" aria-labelledby="work-title">
-        <div className="section-line"><h2 id="work-title">Work index<span>.</span></h2></div>
-        <p className="swipe-hint">Swipe through the work. Tap any piece to see it full size.</p>
-        {series.map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
+      <section id="work" className="selected-work" aria-labelledby="work-title">
+        <div className="section-line"><h2 id="work-title">Selected work<span>.</span></h2><a className="editor-link" href="#archive">Work archive <ArrowDown size={16} aria-hidden="true"/></a></div>
+        <article id="smart-walls" className="feature feature-smart">
+          <div className="feature-copy"><p className="kicker">PRINT &amp; WEB</p><h3>Smart Walls</h3><p>I designed the business card and built the site for a construction and interiors studio. The card’s QR leads to the website, where visitors can explore an interactive 3D material studio.</p>
+            <div className="feature-links"><a className="editor-link" href={smartWallsUrl} target="_blank" rel="noreferrer">Visit Smart Walls <ArrowUpRight size={16} aria-hidden="true"/></a><a className="editor-link" href={smartWallsUrl + "#experience"} target="_blank" rel="noreferrer">Try the 3D room <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+          </div>
+          <SwipeGallery collection={smartWalls} onOpen={open}/>
+        </article>
+        <article id="loveline" className="feature feature-love">
+          <div className="feature-copy"><p className="kicker">PRODUCT &amp; CAMPAIGN</p><h3>Loveline</h3><p>A private space for long-distance couples. I work on the visual identity, product direction and chat experience. The campaign starts with something people actually say: “Text me when you get home.”</p>
+            <div className="feature-links"><a className="editor-link" href="#loveline-case" onClick={() => { const details = document.querySelector<HTMLDetailsElement>("#loveline-case"); if (details) details.open = true }}>See the campaign <ArrowDown size={16} aria-hidden="true"/></a><a className="editor-link" href="https://loveline.space/" target="_blank" rel="noreferrer">Visit Loveline <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+          </div>
+          <div className="love-spread">
+            {[1, 5].map(index => <button key={index} type="button" aria-label={`Enlarge ${featured.pieces[index].title}`} onClick={event => open(featured, index, event.currentTarget)}>
+              <img src={featured.pieces[index].image} alt={featured.pieces[index].title} loading="lazy" decoding="async"/>
+            </button>)}
+          </div>
+          <details id="loveline-case" className="love-details"><summary>Full campaign &amp; design notes</summary>
+            <p>The heart-shaped phone cord turns a familiar phrase into a visual. Polaroids and sealed letters carry the same idea into shared memories and notes.</p>
+            <SwipeGallery collection={featured} onOpen={open}/>
+          </details>
+        </article>
+        <section id="edu-gradient" aria-label="Brochure design">
+          <article id="skyline-brochure" className="feature feature-print">
+            <div className="feature-copy"><p className="kicker">EDITORIAL / 25 PAGES</p><h3>Cornerstone</h3><p>I designed this property brochure for Skyline Construction while working part-time at IVB.</p>
+              <a className="editor-link" href={brochureUrl} target="_blank" rel="noreferrer">Open the brochure <ArrowUpRight size={16} aria-hidden="true"/></a><small className="reference-credit">© 2021 Skyline Construction.</small>
+            </div>
+            <a className="brochure-spread" href={brochureUrl} target="_blank" rel="noreferrer" aria-label="Open the Cornerstone brochure PDF">
+              <img src="/art/cornerstone-spread.webp" alt="Two inside pages of the Cornerstone brochure for Skyline Construction" loading="lazy" decoding="async"/>
+            </a>
+          </article>
+        </section>
+      </section>
+
+      <details id="archive" className="archive work-section">
+        <summary><span>Work archive<span className="name-dot">.</span></span><span className="archive-action">Browse more work <ArrowDown size={17} aria-hidden="true"/></span></summary>
+        <p className="swipe-hint">Swipe through the galleries, or use the arrow buttons. Select a piece to see it full size.</p>
+        {series.slice(2).map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
           <div className="project-info">
             <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}{collection.id === "smart-walls" && <a className="project-note-link" href={smartWallsUrl} target="_blank" rel="noreferrer">Visit Smart Walls <ArrowUpRight size={14} aria-hidden="true"/></a>}{collection.id === "identities" && <a className="project-note-link" href={orangeKitchenUrl} target="_blank" rel="noreferrer">Visit Orange Kitchen <ArrowUpRight size={14} aria-hidden="true"/></a>}</div>
           </div>
           <SwipeGallery collection={collection} onOpen={open}/>
-          {collection.id === "loveline" && <section id="loveline-case" className="case-study" aria-labelledby="loveline-case-title">
-            <div className="case-heading">
-              <p className="kicker">LOVELINE / CASE STUDY</p>
-              <h4 id="loveline-case-title">A familiar way to say I care.</h4>
-              <button className="case-art" type="button" aria-label="Open the full Text me when you get home poster"
-                onClick={event => open(featured, 1, event.currentTarget)}>
-                <span className="case-art-crop"><img src={phonePoster.image} alt="" loading="lazy" decoding="async"/></span>
-                <span className="case-art-caption"><span>Heart-shaped phone cord<br/><small>View full poster</small></span><ArrowUpRight size={18} aria-hidden="true"/></span>
-              </button>
-            </div>
-            <dl className="case-notes">
-              <div><dt>The brief</dt><dd>Show what a private messaging app can mean to two people who live far apart, without relying on a screenshot of the chat.</dd></div>
-              <div><dt>The visual idea</dt><dd>“Text me when you get home” starts with something couples actually say. The phone cord curls into a heart. The Polaroids and sealed letter carry that same idea into shared memories and notes.</dd></div>
-              <div><dt>My role</dt><dd>I work on Loveline’s product direction, visual identity, and chat experience. The seven posters pair everyday moments with product features like pinning a chat and linking a computer.</dd></div>
-            </dl>
-          </section>}
         </article>)}
-
-        <section id="edu-gradient" aria-labelledby="edu-gradient-title">
-          <div className="section-line"><h2 id="edu-gradient-title">Brochure design<span>.</span></h2></div>
-          <article id="skyline-brochure" className="reference-brochure">
-            <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer" aria-label="Open the Cornerstone brochure PDF">
-              <img src="/art/cornerstone-reference.webp" alt="Cover of the Cornerstone brochure for Skyline Construction" loading="lazy"/>
-            </a>
-            <div><p className="kicker">PRINT DESIGN / 25 PAGES</p><h3>Cornerstone for Skyline Construction</h3>
-            <p>I designed this brochure while working part-time at IVB.</p>
-            <p className="reference-credit">© 2021 Skyline Construction.</p>
-            <a href="/documents/edu-gradient-cornerstone-reference.pdf" target="_blank" rel="noreferrer">Open full brochure <ArrowUpRight size={15} aria-hidden="true"/></a>
-            </div>
-          </article>
-        </section>
-      </section>
 
       <section id="products" className="products" aria-labelledby="products-title">
         <div className="section-line"><h2 id="products-title">On the web<span>.</span></h2></div>
@@ -240,6 +251,7 @@ function App() {
           <article><p className="kicker">STUDY PROTOTYPE</p><h3>Medical Slide Tutor</h3><p>A prototype that turns lecture slides into plain-English explanations and revision notes.</p><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer">Open prototype <ArrowUpRight size={15} aria-hidden="true"/></a></article>
         </div>
       </section>
+      </details>
 
       <section id="about" className="about" aria-labelledby="about-title">
         <div><p className="kicker">ABOUT / JAI PRAKASH M D</p><h2 id="about-title">Hi, I’m Jai<span>.</span></h2></div>
