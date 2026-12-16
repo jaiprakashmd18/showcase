@@ -5,6 +5,7 @@ import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
 const orangeKitchenUrl = "https://orange-kitchen-lemon.vercel.app/"
+const smartWallsUrl = "https://smart-walls.vercel.app/"
 type Piece = { image: string; title: string; label: string }
 type Series = { id: string; name: string; type: string; pieces: Piece[] }
 type Current = { series: Series; index: number }
@@ -195,7 +196,7 @@ function App() {
         <p className="swipe-hint">Swipe through the work. Tap any piece to see it full size.</p>
         {series.map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
           <div className="project-info">
-            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}{collection.id === "identities" && <a className="project-note-link" href={orangeKitchenUrl} target="_blank" rel="noreferrer">Visit Orange Kitchen <ArrowUpRight size={14} aria-hidden="true"/></a>}</div>
+            <div className="project-copy"><p className="kicker">{collection.type}</p><h3>{collection.name}</h3>{collection.id === "loveline" && <a className="project-note-link" href="#loveline-case">Read the case study <ArrowDown size={14} aria-hidden="true"/></a>}{collection.id === "smart-walls" && <a className="project-note-link" href={smartWallsUrl} target="_blank" rel="noreferrer">Visit Smart Walls <ArrowUpRight size={14} aria-hidden="true"/></a>}{collection.id === "identities" && <a className="project-note-link" href={orangeKitchenUrl} target="_blank" rel="noreferrer">Visit Orange Kitchen <ArrowUpRight size={14} aria-hidden="true"/></a>}</div>
           </div>
           <SwipeGallery collection={collection} onOpen={open}/>
           {collection.id === "loveline" && <section id="loveline-case" className="case-study" aria-labelledby="loveline-case-title">
