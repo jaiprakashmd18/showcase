@@ -240,3 +240,27 @@ body:has(.viewer[open]) { overflow:hidden }
 
 .browser-preview { background:linear-gradient(90deg,#f7ede0 0%,#f7ede0 52%,#f7ede000 64%), url("/art/smart-walls-web.webp") right center / auto 100% no-repeat #f7ede0; }
 .brochure-spread img { width:100%; max-height:none; }
+
+/* Direct project index and Smart Walls case study */
+.smart-case { grid-column:1/-1; padding-top:1.2rem; border-top:1px solid #b9aa96; }
+.smart-case h4 { margin:.35rem 0 .65rem; font:400 clamp(1.85rem,3.35vw,3.4rem)/1.06 var(--serif); letter-spacing:-.055em }
+.smart-case p:not(.kicker) { line-height:1.55; color:var(--muted); max-width:68ch }
+.case-flow,.index-grid { list-style:none; margin:0; padding:0; display:grid; gap:clamp(.55rem,1.5vw,1.15rem) }
+.case-flow { margin-top:1.2rem; grid-template-columns:repeat(4,minmax(0,1fr)); }
+.case-step-art { display:grid; place-items:center; width:100%; aspect-ratio:1.42; padding:0; border:1px solid #c8bbab; background:#fffaf1; border-radius:.6rem; overflow:hidden; }
+.case-step-art:hover { border-color:var(--acid) }
+.case-step-art img { width:100%; height:100%; min-height:0; object-fit:cover; }
+.case-step-qr img { width:100%; height:100%; object-fit:contain; }
+.case-step-qr { background:#fff }
+.case-step-room { background:#e1e5d9 }
+.case-step-room svg { width:65%; max-height:84%; }
+.case-flow li > strong,.case-flow li > span { display:block; margin-top:.43rem }
+.case-flow li > span { font-size:.83rem; color:var(--muted); line-height:1.4 }
+.index-grid { grid-template-columns:repeat(3,minmax(0,1fr)); margin:1.1rem 0 1.5rem }
+.index-grid :is(a,button) { display:grid; grid-template-columns:minmax(0,1fr) auto; min-height:4.6rem; width:100%; height:100%; align-items:center; text-align:left; gap:.15rem .45rem; background:#fdf8ee; padding:.65rem .8rem; border:1px solid var(--line); border-radius:.68rem }
+.index-grid :is(a,button):hover { border-color:var(--acid); background:#e8eee5 }
+.index-grid strong { font-size:clamp(.94rem,1.65vw,1.14rem); line-height:1.2 }
+.index-grid span { grid-area:2/1; color:var(--muted); font-size:.75rem; }
+.index-grid svg { grid-area:1/2/3/3; color:var(--acid) }
+@media(max-width:730px) { .case-flow,.index-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:330px) { .index-grid { grid-template-columns:1fr; } }
