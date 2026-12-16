@@ -23,6 +23,13 @@ const series: Series[] = [
     ],
   },
   {
+    id: "smart-walls", name: "Smart Walls", type: "Business card template",
+    pieces: [
+      piece("smart-walls-architecture", "Architectural illustration", "Business card template"),
+      piece("smart-walls-interior", "Interior photography", "Business card template"),
+    ],
+  },
+  {
     id: "identities", name: "Kitchen identities", type: "Branding & packaging",
     pieces: [
       piece("nugzap-label", "NUGZAP Foods", "Groundnut oil packaging"),
