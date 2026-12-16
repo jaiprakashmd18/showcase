@@ -69,6 +69,7 @@ function SwipeGallery({ collection, onOpen }: {
   function go(index: number) {
     const scroller = track.current
     if (!scroller || index < 0 || index >= length) return
+    setActive(index)
     const slide = scroller.children[index] as HTMLElement
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     scroller.scrollTo({ left: slide.offsetLeft, behavior: reduced ? "instant" : "smooth" })
@@ -96,7 +97,10 @@ function SwipeGallery({ collection, onOpen }: {
       tabIndex={0} onScroll={sync} onKeyDown={event => {
         if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
           event.preventDefault()
-          go(active + (event.key === "ArrowRight" ? 1 : -1))
+          const next = active + (event.key === "ArrowRight" ? 1 : -1)
+          const target = track.current?.children[next]?.querySelector("button")
+          target?.focus({ preventScroll: true })
+          go(next)
         }
       }}>
       {collection.pieces.map((art, index) => <li key={art.image} className="swipe-slide">
@@ -153,7 +157,7 @@ function App() {
     <a className="skip" href="#work">Skip to work</a>
     <header id="top" className="frame masthead">
       <a className="brand" href="#top" aria-label="Jai Prakash home"><span>JP</span><small>PORTFOLIO</small></a>
-      <nav aria-label="Main menu"><a href="#work">Work</a><a href="#about">About</a><a className="git-link" href={github}>GitHub <ArrowUpRight size={14} aria-hidden="true"/></a></nav>
+      <nav aria-label="Main menu"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a className="git-link" href={github}>GitHub <ArrowUpRight size={14} aria-hidden="true"/></a></nav>
     </header>
     <main className="frame">
       <section className="hero" aria-labelledby="name">
@@ -232,6 +236,14 @@ function App() {
       <section id="about" className="about" aria-labelledby="about-title">
         <div><p className="kicker">ABOUT / JAI PRAKASH M D</p><h2 id="about-title">Hi, I’m Jai<span>.</span></h2></div>
         <div><p>I’m a medical student in Tbilisi. Outside class, I like making visual work and building the websites it lives on.</p><a href={github}>Find me on GitHub <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+      </section>
+      <section id="contact" className="products" aria-labelledby="contact-title">
+        <div className="section-line"><h2 id="contact-title">Get in touch<span>.</span></h2></div>
+        <address className="contact-links">
+          <a href="mailto:Jaiprakashmdofficial@gmail.com"><span className="kicker">Email</span>Jaiprakashmdofficial@gmail.com</a>
+          <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><span className="kicker">Instagram</span>@jaiprakashmd</a>
+          <a href="tel:+995544110280"><span className="kicker">Phone</span>+995 544 11 02 80</a>
+        </address>
       </section>
     </main>
     <footer className="frame site-footer"><span>JAI PRAKASH M D / SELECTED WORK</span><a href="#top">Back to top <ArrowUp size={14} aria-hidden="true"/></a></footer>
