@@ -17,6 +17,8 @@ const series: Series[] = [
       piece("loveline-get-home", "Text me when you get home", "Everyday rituals"),
       piece("loveline-moments", "Save the little moments", "Memories"),
       piece("loveline-open-when", "Open when you miss me", "Letters"),
+      piece("loveline-fresh-look", "A fresh look for two", "Swipe to pin"),
+      piece("loveline-linked-devices", "Your chats. Another screen.", "QR device linking"),
       piece("loveline-doomsday", "Doomsday December", "Seasonal campaign"),
     ],
   },
@@ -198,7 +200,7 @@ function App() {
             <dl className="case-notes">
               <div><dt>The brief</dt><dd>Show what a private messaging app can mean to two people who live far apart, without relying on a screenshot of the chat.</dd></div>
               <div><dt>The visual idea</dt><dd>“Text me when you get home” starts with something couples actually say. The phone cord curls into a heart. The Polaroids and sealed letter carry that same idea into shared memories and notes.</dd></div>
-              <div><dt>My role</dt><dd>I work on Loveline’s product direction, visual identity, and chat experience. This series translates that direction into five social posters.</dd></div>
+              <div><dt>My role</dt><dd>I work on Loveline’s product direction, visual identity, and chat experience. The seven posters pair everyday moments with product features like pinning a chat and linking a computer.</dd></div>
             </dl>
           </section>}
         </article>)}
