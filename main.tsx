@@ -321,9 +321,9 @@ function App() {
       <section id="contact" className="products" aria-labelledby="contact-title">
         <div className="section-line"><h2 id="contact-title">Get in touch<span>.</span></h2><a className="editor-link" href={onePageUrl} target="_blank" rel="noreferrer">Open one-page PDF <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         <address className="contact-links">
-          <a href="mailto:jaiprakashmdofficial@gmail.com"><span className="kicker">Email</span>jaiprakashmdofficial@gmail.com</a>
-          <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><span className="kicker">Instagram</span>@jaiprakashmd</a>
-          <a href="tel:+995544110280"><span className="kicker">Phone</span>+995 544 11 02 80</a>
+          <a href="mailto:jaiprakashmdofficial@gmail.com"><span className="contact-button-label">Email</span><ArrowUpRight size={16} aria-hidden="true"/></a>
+          <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><span className="contact-button-label">Instagram</span><ArrowUpRight size={16} aria-hidden="true"/></a>
+          <a href="tel:+995544110280"><span className="contact-button-label">Phone</span><ArrowUpRight size={16} aria-hidden="true"/></a>
         </address>
       </section>
     </main>
