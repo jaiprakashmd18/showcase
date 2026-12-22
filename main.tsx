@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon, Phone, Instagram, AtSign } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon, Phone, Instagram, AtSign, Search } from "lucide-react"
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
@@ -136,6 +136,14 @@ function SwipeGallery({ collection, onOpen }: {
 }
 
 function App() {
+  const [activeSection,setActiveSection]=useState("#top")
+  const [commandOpen,setCommandOpen]=useState(false)
+  const [commandQuery,setCommandQuery]=useState("")
+  const commandRef=useRef<HTMLDialogElement>(null)
+  const commandTrigger=useRef<HTMLButtonElement>(null)
+  useLayoutEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setCommandOpen(v=>!v)}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key)},[])
+  useLayoutEffect(()=>{const dialog=commandRef.current;if(!dialog)return;if(commandOpen&&!dialog.open){setCommandQuery("");dialog.showModal()}else if(!commandOpen&&dialog.open){dialog.close()}},[commandOpen])
+  useLayoutEffect(()=>{const update=()=>{const ids=["top","launcher-title","work","about","contact"];let current="#top";for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=window.innerHeight*.35)current="#"+id}setActiveSection(current)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)}},[])
   const [theme, setTheme] = useState<"dark" | "light">(() => { try { const saved = localStorage.getItem("showcase-theme"); if (saved === "dark" || saved === "light") return saved } catch {} return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" })
   useLayoutEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem("showcase-theme", theme) } catch {} }, [theme])
   const [current, setCurrent] = useState<Current | null>(null)
@@ -329,7 +337,8 @@ function App() {
         <EnquiryForm/></div><aside className="contact-aside"><span className="kicker">AVAILABLE FOR PROJECTS</span><h3>Let’s make something meaningful.</h3><p>From a first idea to the finished experience.</p><div className="contact-services"><span>01 / Visual design</span><span>02 / Brand identity</span><span>03 / Websites & apps</span><span>04 / Digital automation</span></div><a className="editor-link" href="#work">Explore selected work <ArrowUpRight size={16} aria-hidden="true"/></a></aside></div>
       </section>
     </main>
-    <nav className="os-dock" aria-label="Showcase dock">{[{href:"#top",label:"Home",Icon:Home},{href:"#launcher-title",label:"Explore",Icon:LayoutGrid},{href:"#work",label:"Work",Icon:Layers},{href:"#about",label:"About",Icon:UserRound},{href:"#contact",label:"Contact",Icon:Mail}].map(({href,label,Icon})=><a key={href} href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}</nav>
+    <dialog ref={commandRef} className="command-dialog" onCancel={()=>setCommandOpen(false)} onClose={()=>{setCommandOpen(false);commandTrigger.current?.focus()}} onClick={e=>{if(e.target===e.currentTarget)setCommandOpen(false)}} aria-label="Quick navigation"><div className="command-inner"><div className="command-search"><Search size={20}/><input autoFocus placeholder="Search actions…" aria-label="Search actions" value={commandQuery} onChange={e=>setCommandQuery(e.target.value)}/><button type="button" aria-label="Close menu" onClick={()=>setCommandOpen(false)}><X size={18}/></button></div>{[{label:"Explore projects",href:"#work",Icon:LayoutGrid},{label:"View services",href:"#services",Icon:Layers},{label:"About me",href:"#about",Icon:UserRound},{label:"Start a project",href:"#contact",Icon:Mail},{label:"Switch appearance",href:"",Icon:theme==="dark"?Sun:Moon}].filter(x=>x.label.toLowerCase().includes(commandQuery.toLowerCase())).map(({label,href,Icon})=><button className="command-action" key={label} type="button" onClick={()=>{setCommandOpen(false);if(href)window.location.hash=href;else setTheme(t=>t==="dark"?"light":"dark")}}><Icon size={18}/><span>{label}</span><ArrowUpRight size={15}/></button>)}</div></dialog>
+    <nav className="os-dock" aria-label="Showcase dock">{[{href:"#top",label:"Home",Icon:Home},{href:"#launcher-title",label:"Explore",Icon:LayoutGrid},{href:"#work",label:"Work",Icon:Layers},{href:"#about",label:"About",Icon:UserRound},{href:"#contact",label:"Contact",Icon:Mail}].map(({href,label,Icon})=><a key={href} href={href} aria-label={label} aria-current={activeSection===href?"location":undefined}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}<button ref={commandTrigger} type="button" aria-label="Open command menu" onClick={()=>setCommandOpen(true)}><Search size={21}/></button></nav>
     <footer className="frame site-footer"><span>JAI PRAKASH M D / SELECTED WORK</span><a href="#top">Back to top <ArrowUp size={14} aria-hidden="true"/></a></footer>
     <dialog ref={dialog} className="viewer" aria-labelledby="viewer-title"
       onClose={() => { setCurrent(null); trigger.current?.focus({ preventScroll: true }) }}
