@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon } from "lucide-react"
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
@@ -136,6 +136,8 @@ function SwipeGallery({ collection, onOpen }: {
 }
 
 function App() {
+  const [theme, setTheme] = useState<"dark" | "light">(() => { try { const saved = localStorage.getItem("showcase-theme"); if (saved === "dark" || saved === "light") return saved } catch {} return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light" })
+  useLayoutEffect(() => { document.documentElement.dataset.theme = theme; try { localStorage.setItem("showcase-theme", theme) } catch {} }, [theme])
   const [current, setCurrent] = useState<Current | null>(null)
   const dialog = useRef<HTMLDialogElement>(null)
   const close = useRef<HTMLButtonElement>(null)
@@ -168,13 +170,13 @@ function App() {
     <a className="skip" href="#work">Skip to work</a>
     <header className="frame masthead">
       <a className="brand" href="#top" aria-label="Jai Prakash home"><span>JP</span><small>PORTFOLIO</small></a>
-      <nav aria-label="Main menu"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a className="git-link" href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true"/></a></nav>
+      <nav aria-label="Main menu"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a className="git-link" href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true"/></a></nav><button className="theme-toggle" type="button" aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} onClick={() => setTheme(t => t === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={19}/> : <Moon size={19}/>}</button>
     </header>
     <main id="top" className="frame">
       <section className="hero" aria-labelledby="name">
         <div className="hero-copy">
           <p className="kicker"><span className="live-mark"/> SHOWCASE OS / JAI PRAKASH M D</p>
-          <h1 id="name">Beyond <span>the canvas<span className="name-dot">.</span></span></h1>
+          <h1 id="name">Less, <span>but better<span className="name-dot">.</span></span></h1>
           <p className="intro">I design brands and build the websites they live on.</p>
           <div className="hero-actions"><a className="work-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true"/></a><a className="hire-link" href="#contact">Start a project <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         </div>
@@ -202,7 +204,7 @@ function App() {
 
       <section className="os-launcher" aria-labelledby="launcher-title">
         <div className="os-windowbar"><span className="os-lights" aria-hidden="true"><i/><i/><i/></span><span>SHOWCASE / EXPLORER</span><span>06 COLLECTIONS</span></div>
-        <div className="os-launcher-body"><p className="kicker">YOUR WINDOW INTO MY WORK</p><h2 id="launcher-title">Open a collection.</h2><p className="os-subtitle">Explore the original artwork, one project at a time.</p>
+        <div className="os-launcher-body"><p className="kicker">SELECTED COLLECTIONS</p><h2 id="launcher-title">Explore.</h2><p className="os-subtitle">Design, identity and digital experiences.</p>
         <div className="os-folders">{series.map(collection => <button type="button" key={collection.id} className="os-folder" onClick={event=>open(collection,0,event.currentTarget)}><span className="os-folder-art"><img src={collection.pieces[0].image} alt="" loading="lazy"/><FolderOpen size={22} aria-hidden="true"/></span><strong>{collection.name}</strong><small>{collection.pieces.length} pieces · {collection.type}</small></button>)}</div></div>
       </section>
       <section id="work" className="selected-work" aria-labelledby="work-title">
