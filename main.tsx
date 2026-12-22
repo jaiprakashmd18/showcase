@@ -116,7 +116,7 @@ function SwipeGallery({ collection, onOpen }: {
       {collection.pieces.map((art, index) => <li key={art.image} className="swipe-slide">
         <button className="swipe-art" type="button" aria-label={`View ${art.title} — ${art.label}`}
           onClick={event => onOpen(collection, index, event.currentTarget)}>
-          <img src={art.image} alt="" draggable={false} loading="lazy" decoding="async"/>
+          <img src={art.image} alt="" draggable={false} loading={index < 2 || Math.abs(index-active) <= 1 ? "eager" : "lazy"} decoding="async"/>
           <span className="swipe-expand" aria-hidden="true"><ArrowUpRight size={19}/></span>
         </button>
       </li>)}
@@ -166,17 +166,17 @@ function App() {
 
   return <>
     <a className="skip" href="#work">Skip to work</a>
-    <header id="top" className="frame masthead">
+    <header className="frame masthead">
       <a className="brand" href="#top" aria-label="Jai Prakash home"><span>JP</span><small>PORTFOLIO</small></a>
-      <nav aria-label="Main menu"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a><a className="git-link" href={github}>GitHub <ArrowUpRight size={14} aria-hidden="true"/></a></nav>
+      <nav aria-label="Main menu"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a><a className="git-link" href={github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={14} aria-hidden="true"/></a></nav>
     </header>
-    <main className="frame">
+    <main id="top" className="frame">
       <section className="hero" aria-labelledby="name">
         <div className="hero-copy">
           <p className="kicker"><span className="live-mark"/> JAI PRAKASH M D / TBILISI</p>
           <h1 id="name">Designed <span>&amp; built<span className="name-dot">.</span></span></h1>
           <p className="intro">I design brands and build the websites they live on.</p>
-          <a className="work-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true"/></a>
+          <div className="hero-actions"><a className="work-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true"/></a><a className="hire-link" href="#contact">Start a project <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         </div>
         <figure className="design-desk">
           <div className="desk-toolbar">
@@ -187,11 +187,11 @@ function App() {
             </div>
           </div>
           <div className="desk-stage">
-            <a className={`desk-browser ${deskView === "web" ? "desk-front" : ""}`} href={smartWallsUrl} target="_blank" rel="noreferrer" aria-label="Open the Smart Walls website">
+            <a className={`desk-browser ${deskView === "web" ? "desk-front" : ""}`} href={smartWallsUrl} target="_blank" rel="noreferrer" aria-label="Open the Smart Walls website" tabIndex={deskView === "web" ? 0 : -1} aria-hidden={deskView !== "web"}>
               <span className="browser-bar"><i aria-hidden="true"/><span>smart-walls.vercel.app</span></span>
               <span className="browser-preview"><span className="browser-brand">Smart Walls</span><span className="browser-title">A little more space.<br/>A lot more soul.</span></span>
             </a>
-            <button className={`desk-print ${deskView === "print" ? "desk-front" : ""}`} type="button" aria-label="Enlarge the Smart Walls business card"
+            <button className={`desk-print ${deskView === "print" ? "desk-front" : ""}`} type="button" aria-label="Enlarge the Smart Walls business card" tabIndex={deskView === "print" ? 0 : -1} aria-hidden={deskView !== "print"}
               onClick={event => open(smartWalls, 0, event.currentTarget)}>
               <img src={smartWalls.pieces[0].image} alt="" decoding="async" fetchPriority="high"/>
             </button>
@@ -228,7 +228,7 @@ function App() {
               <img src={featured.pieces[index].image} alt={featured.pieces[index].title} loading="lazy" decoding="async"/>
             </button>)}
           </div>
-          <details id="loveline-case" className="love-details"><summary>Full campaign &amp; design notes</summary>
+          <details open id="loveline-case" className="love-details"><summary>Full campaign &amp; design notes</summary>
             <p>The heart-shaped phone cord turns a familiar phrase into a visual. Polaroids and sealed letters carry the same idea into shared memories and notes.</p>
             <SwipeGallery collection={featured} onOpen={open}/>
           </details>
@@ -263,7 +263,7 @@ function App() {
           ].map(({label,detail,gallery,item}) => <li key={label}><button type="button" onClick={event => {const collection = series.find(x => x.id === gallery); if (collection) open(collection,item,event.currentTarget)}}><strong>{label}</strong><span>{detail}</span><ArrowUpRight size={18} aria-hidden="true"/></button></li>)}
           <li><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer"><strong>Medical Slide Tutor</strong><span>Study prototype</span><ArrowUpRight size={18} aria-hidden="true"/></a></li>
         </ul>
-      <details id="archive-galleries" className="archive">
+      <details open id="archive-galleries" className="archive">
         <summary><span>Work archive<span className="name-dot">.</span></span><span className="archive-action">Browse more work <ArrowDown size={17} aria-hidden="true"/></span></summary>
         <p className="swipe-hint">Swipe through the galleries, or use the arrow buttons. Select a piece to see it full size.</p>
         {series.slice(2).map(collection => <article key={collection.id} id={collection.id} className={`project project-${collection.id}`}>
@@ -273,15 +273,38 @@ function App() {
           <SwipeGallery collection={collection} onOpen={open}/>
         </article>)}
 
+      </details>
       <section id="products" className="products" aria-labelledby="products-title">
         <div className="section-line"><h2 id="products-title">On the web<span>.</span></h2></div>
         <div className="product-list">
-          <article><p className="kicker">PRIVATE MESSAGING</p><h3>Loveline</h3><p>I work on the visual identity, product direction, and chat experience for this app for long-distance couples.</p><a href="#loveline">See the campaign <ArrowUpRight size={15} aria-hidden="true"/></a></article>
+          <article><p className="kicker">PRIVATE MESSAGING</p><h3>Loveline</h3><p>I work on the visual identity, product direction, and chat experience for this app for long-distance couples.</p><div className="product-links"><a href="#loveline">See the campaign <ArrowDown size={15} aria-hidden="true"/></a><a href="https://loveline.space/" target="_blank" rel="noreferrer">Visit Loveline <ArrowUpRight size={15} aria-hidden="true"/></a></div></article>
           <article><p className="kicker">RESTAURANT WEBSITE</p><h3>Orange Kitchen</h3><p>Good Food. Great Taste. Delivered Fresh.</p><a href={orangeKitchenUrl} target="_blank" rel="noreferrer">Visit Orange Kitchen <ArrowUpRight size={15} aria-hidden="true"/></a></article>
           <article><p className="kicker">STUDY PROTOTYPE</p><h3>Medical Slide Tutor</h3><p>A prototype that turns lecture slides into plain-English explanations and revision notes.</p><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer">Open prototype <ArrowUpRight size={15} aria-hidden="true"/></a></article>
         </div>
       </section>
-      </details>
+      </section>
+
+      <section id="services" className="services work-section" aria-labelledby="services-title">
+        <div className="section-line"><h2 id="services-title">What I can do<span>.</span></h2><a className="editor-link" href="#contact">Discuss a project <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+        <p className="services-intro">From a brand’s first impression to the website that brings it to life.</p>
+        <div className="service-grid">
+          {[
+            {title:"Brand identity", audience:"For founders and businesses building a recognisable identity.", deliverables:"Logo direction, colour palette, typography and brand applications."},
+            {title:"Print & editorial", audience:"For property, retail and service businesses needing tactile customer materials.", deliverables:"Brochures, business cards, flyers and print-ready layouts."},
+            {title:"Website design + build", audience:"For businesses and products that need a clear, responsive online presence.", deliverables:"Page design, mobile layouts, interactive front-end and launch handover."},
+            {title:"Campaign & social", audience:"For launches, events and brands staying visible across channels.", deliverables:"Poster concepts, social templates, campaign graphics and visual direction."}
+          ].map(service => <article key={service.title}><p className="kicker">SERVICE</p><h3>{service.title}</h3><p>{service.audience}</p><p><strong>Typical deliverables:</strong> {service.deliverables}</p></article>)}
+        </div>
+        <div className="process" aria-labelledby="process-title">
+          <div><p className="kicker">HOW I WORK</p><h3 id="process-title">From brief to finished work.</h3><p>Scope, price and timeline are confirmed together before work begins.</p></div>
+          <ol className="process-steps">
+            <li><strong>Enquiry</strong><span>Discuss what you need.</span></li>
+            <li><strong>Concept</strong><span>Agree on a direction.</span></li>
+            <li><strong>Design</strong><span>Refine the details.</span></li>
+            <li><strong>Build & handover</strong><span>Deliver the finished work.</span></li>
+          </ol>
+          <p className="timeline-note"><strong>Timeline:</strong> to be confirmed for each project.</p>
+        </div>
       </section>
 
       <section id="about" className="about" aria-labelledby="about-title">
@@ -291,7 +314,7 @@ function App() {
       <section id="contact" className="products" aria-labelledby="contact-title">
         <div className="section-line"><h2 id="contact-title">Get in touch<span>.</span></h2><a className="editor-link" href={onePageUrl} target="_blank" rel="noreferrer">Open one-page PDF <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         <address className="contact-links">
-          <a href="mailto:Jaiprakashmdofficial@gmail.com"><span className="kicker">Email</span>Jaiprakashmdofficial@gmail.com</a>
+          <a href="mailto:jaiprakashmdofficial@gmail.com"><span className="kicker">Email</span>jaiprakashmdofficial@gmail.com</a>
           <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><span className="kicker">Instagram</span>@jaiprakashmd</a>
           <a href="tel:+995544110280"><span className="kicker">Phone</span>+995 544 11 02 80</a>
         </address>
