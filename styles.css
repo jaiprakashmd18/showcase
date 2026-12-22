@@ -373,3 +373,25 @@ body{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.os-folder,.os-dock a{transition:transform .2s ease,background .2s ease,border-color .2s ease}.os-folder:hover{transform:translateY(-5px);border-color:var(--acid)}.os-dock a:hover{transform:translateY(-4px)}}
 @media(max-width:650px){.os-folders{grid-template-columns:repeat(2,minmax(0,1fr))}.os-windowbar{padding:.75rem;font-size:.55rem}.os-dock{gap:.1rem}.os-dock a{min-width:3rem;padding:.4rem .5rem}.hero h1{font-size:clamp(3rem,12vw,5rem)}}
 @media(prefers-color-scheme:light){.os-dock{background:#f4f7fce8}.os-dock a:hover,.os-dock a:focus-visible{background:#b7cce766}}
+
+/* Obsidian × Porcelain */
+:root[data-theme=dark]{color-scheme:dark;--ink:#f5f5f5;--muted:#a3a3a3;--bg:#050505;--panel:#151515;--line:#ffffff20;--acid:#e5e5e5;--paper:#121212;--paper-ink:#bcbcbc;--glass:linear-gradient(145deg,#ffffff0b,#ffffff03);--shadow:0 12px 40px #0003,inset 0 1px 0 #ffffff12}
+:root[data-theme=light]{color-scheme:light;--ink:#171717;--muted:#606060;--bg:#fafafa;--panel:#fff;--line:#00000018;--acid:#242424;--paper:#f0f0f0;--paper-ink:#555;--glass:linear-gradient(145deg,#fff,#f4f4f4);--shadow:0 12px 35px #00000008,inset 0 1px 0 #fff}
+:root[data-theme] body{background:var(--bg)}
+:root[data-theme] .hero h1>span{color:var(--muted)}
+:root[data-theme] .hero h1{font-weight:550;letter-spacing:-.07em}
+:root[data-theme] .masthead,:root[data-theme] .os-dock{background:color-mix(in srgb,var(--panel) 88%,transparent)}
+:root[data-theme] .feature-love{--ink:inherit;--muted:inherit;--acid:inherit;--line:inherit;--bg:inherit;--panel:inherit}
+:root[data-theme] .feature,:root[data-theme] .design-desk,:root[data-theme] .os-launcher,:root[data-theme] .project,:root[data-theme] .about,:root[data-theme] .process{background:var(--glass)}
+:root[data-theme] .brand>span,:root[data-theme] .work-link,:root[data-theme] .desk-switch button[aria-pressed=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+:root[data-theme] .work-link:hover{opacity:.85}
+:root[data-theme] .desk-switch,:root[data-theme] .swipe-art,:root[data-theme] .brochure-spread,:root[data-theme] .os-folder-art,:root[data-theme] .love-details .swipe-art{background:var(--paper)}
+:root[data-theme] .swipe-expand,:root[data-theme] .os-folder-art svg{background:var(--panel);color:var(--ink)}
+:root[data-theme] .os-lights i{background:var(--muted);opacity:.55}
+:root[data-theme] .os-dock a:hover,:root[data-theme] .hire-link:hover,:root[data-theme] .index-grid :is(a,button):hover{background:var(--paper)}
+:root[data-theme] .viewer{--ink:inherit;--bg:inherit;--panel:inherit;--acid:inherit;--line:inherit;--muted:inherit;background:var(--panel)}
+:root[data-theme] :focus-visible{outline-color:var(--ink)}
+.theme-toggle{display:grid;place-items:center;flex:none;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--ink)}
+.masthead nav{margin-left:auto}.os-dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.os-dock a{min-height:2.9rem;min-width:3.1rem}
+.os-launcher-body{padding:clamp(1rem,3vw,2rem)}.os-folder{border-radius:.9rem}.os-folder-art{border-radius:.6rem}.os-folder small{font-size:.7rem}.os-windowbar{letter-spacing:.04em}
+@media(max-width:540px){.masthead nav a{font-size:.73rem;padding-inline:.18rem}.masthead nav{gap:.1rem}.masthead{gap:.25rem;padding-inline:.45rem}.theme-toggle{width:2.5rem;height:2.5rem}.masthead nav a:nth-child(2){display:none}.hero h1{font-size:clamp(3rem,12vw,5rem)}}
