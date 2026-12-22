@@ -320,13 +320,13 @@ function App() {
       </section>
       <section id="contact" className="products" aria-labelledby="contact-title">
         <div className="section-line"><h2 id="contact-title">Get in touch<span>.</span></h2><a className="editor-link" href={onePageUrl} target="_blank" rel="noreferrer">Open one-page PDF <ArrowUpRight size={16} aria-hidden="true"/></a></div>
-        <address className="contact-links">
+        <div className="contact-layout"><div className="contact-main"><address className="contact-links">
           <a href="mailto:jaiprakashmdofficial@gmail.com"><Mail size={17} aria-hidden="true"/><span className="contact-button-label">Email</span></a>
           <a href="tel:+995544110280"><Phone size={17} aria-hidden="true"/><span className="contact-button-label">Phone</span></a>
           <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><Instagram size={17} aria-hidden="true"/><span className="contact-button-label">Instagram</span></a>
           <a href="https://www.threads.com/share/DtcR_Iz2F" target="_blank" rel="noopener noreferrer"><AtSign size={17} aria-hidden="true"/><span className="contact-button-label">Threads</span></a>
         </address>
-        <EnquiryForm/>
+        <EnquiryForm/></div><aside className="contact-aside"><span className="kicker">AVAILABLE FOR PROJECTS</span><h3>Let’s make something meaningful.</h3><p>From a first idea to the finished experience.</p><div className="contact-services"><span>01 / Visual design</span><span>02 / Brand identity</span><span>03 / Websites & apps</span><span>04 / Digital automation</span></div><a className="editor-link" href="#work">Explore selected work <ArrowUpRight size={16} aria-hidden="true"/></a></aside></div>
       </section>
     </main>
     <nav className="os-dock" aria-label="Showcase dock">{[{href:"#top",label:"Home",Icon:Home},{href:"#launcher-title",label:"Explore",Icon:LayoutGrid},{href:"#work",label:"Work",Icon:Layers},{href:"#about",label:"About",Icon:UserRound},{href:"#contact",label:"Contact",Icon:Mail}].map(({href,label,Icon})=><a key={href} href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}</nav>
