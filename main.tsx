@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon, Phone, Instagram } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon, Phone, Instagram, AtSign } from "lucide-react"
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
@@ -324,6 +324,7 @@ function App() {
           <a href="mailto:jaiprakashmdofficial@gmail.com"><Mail size={17} aria-hidden="true"/><span className="contact-button-label">Email</span></a>
           <a href="tel:+995544110280"><Phone size={17} aria-hidden="true"/><span className="contact-button-label">Phone</span></a>
           <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><Instagram size={17} aria-hidden="true"/><span className="contact-button-label">Instagram</span></a>
+          <a href="https://www.threads.com/share/DtcR_Iz2F" target="_blank" rel="noopener noreferrer"><AtSign size={17} aria-hidden="true"/><span className="contact-button-label">Threads</span></a>
         </address>
         <EnquiryForm/>
       </section>
