@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home } from "lucide-react"
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
@@ -173,8 +173,8 @@ function App() {
     <main id="top" className="frame">
       <section className="hero" aria-labelledby="name">
         <div className="hero-copy">
-          <p className="kicker"><span className="live-mark"/> JAI PRAKASH M D / TBILISI</p>
-          <h1 id="name">Designed <span>&amp; built<span className="name-dot">.</span></span></h1>
+          <p className="kicker"><span className="live-mark"/> SHOWCASE OS / JAI PRAKASH M D</p>
+          <h1 id="name">Beyond <span>the canvas<span className="name-dot">.</span></span></h1>
           <p className="intro">I design brands and build the websites they live on.</p>
           <div className="hero-actions"><a className="work-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true"/></a><a className="hire-link" href="#contact">Start a project <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         </div>
@@ -200,6 +200,11 @@ function App() {
         </figure>
       </section>
 
+      <section className="os-launcher" aria-labelledby="launcher-title">
+        <div className="os-windowbar"><span className="os-lights" aria-hidden="true"><i/><i/><i/></span><span>SHOWCASE / EXPLORER</span><span>06 COLLECTIONS</span></div>
+        <div className="os-launcher-body"><p className="kicker">YOUR WINDOW INTO MY WORK</p><h2 id="launcher-title">Open a collection.</h2><p className="os-subtitle">Explore the original artwork, one project at a time.</p>
+        <div className="os-folders">{series.map(collection => <button type="button" key={collection.id} className="os-folder" onClick={event=>open(collection,0,event.currentTarget)}><span className="os-folder-art"><img src={collection.pieces[0].image} alt="" loading="lazy"/><FolderOpen size={22} aria-hidden="true"/></span><strong>{collection.name}</strong><small>{collection.pieces.length} pieces · {collection.type}</small></button>)}</div></div>
+      </section>
       <section id="work" className="selected-work" aria-labelledby="work-title">
         <div className="section-line"><h2 id="work-title">Selected work<span>.</span></h2><a className="editor-link" href="#archive">Project index <ArrowDown size={16} aria-hidden="true"/></a></div>
         <article id="smart-walls" className="feature feature-smart">
@@ -320,6 +325,7 @@ function App() {
         </address>
       </section>
     </main>
+    <nav className="os-dock" aria-label="Showcase dock">{[{href:"#top",label:"Home",Icon:Home},{href:"#launcher-title",label:"Explore",Icon:LayoutGrid},{href:"#work",label:"Work",Icon:Layers},{href:"#about",label:"About",Icon:UserRound},{href:"#contact",label:"Contact",Icon:Mail}].map(({href,label,Icon})=><a key={href} href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}</nav>
     <footer className="frame site-footer"><span>JAI PRAKASH M D / SELECTED WORK</span><a href="#top">Back to top <ArrowUp size={14} aria-hidden="true"/></a></footer>
     <dialog ref={dialog} className="viewer" aria-labelledby="viewer-title"
       onClose={() => { setCurrent(null); trigger.current?.focus({ preventScroll: true }) }}
