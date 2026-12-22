@@ -395,3 +395,6 @@ body{padding-bottom:calc(6rem + env(safe-area-inset-bottom))}
 .masthead nav{margin-left:auto}.os-dock a span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.os-dock a{min-height:2.9rem;min-width:3.1rem}
 .os-launcher-body{padding:clamp(1rem,3vw,2rem)}.os-folder{border-radius:.9rem}.os-folder-art{border-radius:.6rem}.os-folder small{font-size:.7rem}.os-windowbar{letter-spacing:.04em}
 @media(max-width:540px){.masthead nav a{font-size:.73rem;padding-inline:.18rem}.masthead nav{gap:.1rem}.masthead{gap:.25rem;padding-inline:.45rem}.theme-toggle{width:2.5rem;height:2.5rem}.masthead nav a:nth-child(2){display:none}.hero h1{font-size:clamp(3rem,12vw,5rem)}}
+
+/* Minimal contact actions */
+a:has(> .contact-button-label){display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:48px;padding:.85rem 1.1rem;border-radius:14px;font-size:.95rem;font-weight:500;background:var(--glass);color:var(--ink);transition:background .2s,transform .2s}a:has(> .contact-button-label):hover{background:var(--paper);transform:translateY(-2px)}.contact-button-label{font-weight:500;letter-spacing:0}a:has(> .contact-button-label)>svg{opacity:.65;flex-shrink:0}
