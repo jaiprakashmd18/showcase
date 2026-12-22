@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon, Phone, Instagram, AtSign, Search } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon, Phone, Instagram, Search } from "lucide-react"
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
@@ -8,6 +8,13 @@ const onePageUrl = "/documents/jai-prakash-portfolio.pdf"
 const brochureUrl = "/documents/edu-gradient-cornerstone-reference.pdf"
 const orangeKitchenUrl = "https://orange-kitchen-lemon.vercel.app/"
 const smartWallsUrl = "https://smart-walls.vercel.app/"
+const meezaUrl = "https://meeza-comic.vercel.app/"
+const services = [
+  {title:"Brand identity", audience:"For founders and businesses building a recognisable identity.", deliverables:"Logo direction, colour palette, typography and brand applications."},
+  {title:"Print & editorial", audience:"For property, retail and service businesses needing tactile customer materials.", deliverables:"Brochures, business cards, flyers and print-ready layouts."},
+  {title:"Website design + build", audience:"For businesses and products that need a clear, responsive online presence.", deliverables:"Page design, mobile layouts, interactive front-end and launch handover."},
+  {title:"Campaign & social", audience:"For launches, events and brands staying visible across channels.", deliverables:"Poster concepts, social templates, campaign graphics and visual direction."}
+]
 type Piece = { image: string; title: string; label: string }
 type Series = { id: string; name: string; type: string; pieces: Piece[] }
 type Current = { series: Series; index: number }
@@ -26,10 +33,10 @@ const series: Series[] = [
     ],
   },
   {
-    id: "smart-walls", name: "Smart Walls", type: "Business card template",
+    id: "smart-walls", name: "Smart Walls", type: "Print & website visual direction",
     pieces: [
-      piece("smart-walls-architecture", "Architectural illustration", "Business card template"),
-      piece("smart-walls-interior", "Interior photography", "Business card template"),
+      piece("smart-walls-architecture", "Architectural business card", "Business card design"),
+      piece("smart-walls-interior", "Smart Walls website visual", "Website hero artwork"),
     ],
   },
   {
@@ -141,6 +148,21 @@ function App() {
   const [commandQuery,setCommandQuery]=useState("")
   const commandRef=useRef<HTMLDialogElement>(null)
   const commandTrigger=useRef<HTMLButtonElement>(null)
+  useLayoutEffect(() => {
+    const header = document.querySelector<HTMLElement>(".masthead"), dock = document.querySelector<HTMLElement>(".os-dock")
+    if (!header || !dock) return
+    const measure = () => {
+      const top = parseFloat(getComputedStyle(header).top) || 0
+      const bottom = parseFloat(getComputedStyle(dock).bottom) || 0
+      document.documentElement.style.setProperty("--header-clearance", `${Math.ceil(header.offsetHeight + top + 16)}px`)
+      document.documentElement.style.setProperty("--dock-clearance", `${Math.ceil(dock.offsetHeight + bottom + 20)}px`)
+    }
+    measure()
+    const observer = new ResizeObserver(measure)
+    observer.observe(header); observer.observe(dock)
+    window.addEventListener("resize", measure)
+    return () => { observer.disconnect(); window.removeEventListener("resize", measure) }
+  }, [])
   useLayoutEffect(()=>{const key=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setCommandOpen(v=>!v)}};window.addEventListener("keydown",key);return()=>window.removeEventListener("keydown",key)},[])
   useLayoutEffect(()=>{const dialog=commandRef.current;if(!dialog)return;if(commandOpen&&!dialog.open){setCommandQuery("");dialog.showModal()}else if(!commandOpen&&dialog.open){dialog.close()}},[commandOpen])
   useLayoutEffect(()=>{const update=()=>{const ids=["top","launcher-title","work","about","contact"];let current="#top";for(const id of ids){const el=document.getElementById(id);if(el&&el.getBoundingClientRect().top<=window.innerHeight*.35)current="#"+id}setActiveSection(current)};update();window.addEventListener("scroll",update,{passive:true});window.addEventListener("resize",update);return()=>{window.removeEventListener("scroll",update);window.removeEventListener("resize",update)}},[])
@@ -186,7 +208,7 @@ function App() {
           <p className="kicker"><span className="live-mark"/> SHOWCASE OS / JAI PRAKASH M D</p>
           <h1 id="name">Less, <span>but better<span className="name-dot">.</span></span></h1>
           <p className="intro">I design brands and build the websites they live on.</p>
-          <div className="hero-actions"><a className="work-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true"/></a><a className="hire-link" href="#contact">Start a project <ArrowUpRight size={16} aria-hidden="true"/></a></div>
+          <div className="hero-actions"><a className="work-link" href="#contact">Start a project <ArrowUpRight size={16} aria-hidden="true"/></a><a className="hire-link" href="#work">Explore selected work <ArrowDown size={16} aria-hidden="true"/></a></div>
         </div>
         <figure className="design-desk">
           <div className="desk-toolbar">
@@ -225,7 +247,7 @@ function App() {
           <section id="smart-walls-case" className="smart-case" aria-labelledby="smart-case-title">
             <p className="kicker">SMART WALLS / MINI CASE STUDY</p>
             <h4 id="smart-case-title">From a card to a room you can explore.</h4>
-            <p>I wanted the card to do more than share a number. The QR leads to a site that carries over the card’s warm palette and lets visitors compare room finishes.</p>
+            <p>I wanted the card to do more than share a number. The QR leads to a site that carries over the card’s warm palette and lets visitors compare room finishes in an interactive concept preview.</p>
             <ol className="case-flow">
               <li><button type="button" className="case-step-art" aria-label="Enlarge the business card" onClick={event => open(smartWalls, 0, event.currentTarget)}><img src={smartWalls.pieces[0].image} alt="" loading="lazy"/></button><strong>The card</strong><span>Warm paper and an architectural line drawing.</span></li>
               <li><a className="case-step-art case-step-qr" href={smartWallsUrl} aria-label="Open the same site as the QR code" target="_blank" rel="noreferrer"><img src="/art/smart-walls-case-qr.svg" alt="Scannable QR for smart-walls.vercel.app" loading="lazy"/></a><strong>The QR</strong><span>Scan it to open the site directly.</span></li>
@@ -276,6 +298,7 @@ function App() {
             {label:"Wedding stationery", detail:"Print design", gallery:"stationery", item:0},
             {label:"Software services", detail:"Print flyer", gallery:"campaigns", item:2},
           ].map(({label,detail,gallery,item}) => <li key={label}><button type="button" onClick={event => {const collection = series.find(x => x.id === gallery); if (collection) open(collection,item,event.currentTarget)}}><strong>{label}</strong><span>{detail}</span><ArrowUpRight size={18} aria-hidden="true"/></button></li>)}
+          <li><a href={meezaUrl} target="_blank" rel="noreferrer"><strong>Meeza</strong><span>Custom comic website</span><ArrowUpRight size={18} aria-hidden="true"/></a></li>
           <li><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer"><strong>Medical Slide Tutor</strong><span>Study prototype</span><ArrowUpRight size={18} aria-hidden="true"/></a></li>
         </ul>
       <details open id="archive-galleries" className="archive">
@@ -294,6 +317,7 @@ function App() {
         <div className="product-list">
           <article><p className="kicker">PRIVATE MESSAGING</p><h3>Loveline</h3><p>I work on the visual identity, product direction, and chat experience for this app for long-distance couples.</p><div className="product-links"><a href="#loveline">See the campaign <ArrowDown size={15} aria-hidden="true"/></a><a href="https://loveline.space/" target="_blank" rel="noreferrer">Visit Loveline <ArrowUpRight size={15} aria-hidden="true"/></a></div></article>
           <article><p className="kicker">RESTAURANT WEBSITE</p><h3>Orange Kitchen</h3><p>Good Food. Great Taste. Delivered Fresh.</p><a href={orangeKitchenUrl} target="_blank" rel="noreferrer">Visit Orange Kitchen <ArrowUpRight size={15} aria-hidden="true"/></a></article>
+          <article><p className="kicker">COMICS &amp; STORYTELLING</p><h3>Meeza</h3><p>A website for personalised comic orders, template browsing and the Before Midnight story reader.</p><a href={meezaUrl} target="_blank" rel="noreferrer">Visit Meeza <ArrowUpRight size={15} aria-hidden="true"/></a></article>
           <article><p className="kicker">STUDY PROTOTYPE</p><h3>Medical Slide Tutor</h3><p>A prototype that turns lecture slides into plain-English explanations and revision notes.</p><a href="https://aimedical-self.vercel.app/" target="_blank" rel="noreferrer">Open prototype <ArrowUpRight size={15} aria-hidden="true"/></a></article>
         </div>
       </section>
@@ -303,12 +327,7 @@ function App() {
         <div className="section-line"><h2 id="services-title">What I can do<span>.</span></h2><a className="editor-link" href="#contact">Discuss a project <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         <p className="services-intro">From a brand’s first impression to the website that brings it to life.</p>
         <div className="service-grid">
-          {[
-            {title:"Brand identity", audience:"For founders and businesses building a recognisable identity.", deliverables:"Logo direction, colour palette, typography and brand applications."},
-            {title:"Print & editorial", audience:"For property, retail and service businesses needing tactile customer materials.", deliverables:"Brochures, business cards, flyers and print-ready layouts."},
-            {title:"Website design + build", audience:"For businesses and products that need a clear, responsive online presence.", deliverables:"Page design, mobile layouts, interactive front-end and launch handover."},
-            {title:"Campaign & social", audience:"For launches, events and brands staying visible across channels.", deliverables:"Poster concepts, social templates, campaign graphics and visual direction."}
-          ].map(service => <article key={service.title}><p className="kicker">SERVICE</p><h3>{service.title}</h3><p>{service.audience}</p><p><strong>Typical deliverables:</strong> {service.deliverables}</p></article>)}
+          {services.map(service => <article key={service.title}><p className="kicker">SERVICE</p><h3>{service.title}</h3><p>{service.audience}</p><p><strong>Typical deliverables:</strong> {service.deliverables}</p></article>)}
         </div>
         <div className="process" aria-labelledby="process-title">
           <div><p className="kicker">HOW I WORK</p><h3 id="process-title">From brief to finished work.</h3><p>Scope, price and timeline are confirmed together before work begins.</p></div>
@@ -318,7 +337,7 @@ function App() {
             <li><strong>Design</strong><span>Refine the details.</span></li>
             <li><strong>Build & handover</strong><span>Deliver the finished work.</span></li>
           </ol>
-          <p className="timeline-note"><strong>Timeline:</strong> to be confirmed for each project.</p>
+          <p className="timeline-note"><strong>Plan:</strong> We agree on deliverables, revision rounds and the delivery schedule before starting.</p>
         </div>
       </section>
 
@@ -332,9 +351,8 @@ function App() {
           <a href="mailto:jaiprakashmdofficial@gmail.com"><Mail size={17} aria-hidden="true"/><span className="contact-button-label">Email</span></a>
           <a href="tel:+995544110280"><Phone size={17} aria-hidden="true"/><span className="contact-button-label">Phone</span></a>
           <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><Instagram size={17} aria-hidden="true"/><span className="contact-button-label">Instagram</span></a>
-          <a href="https://www.threads.com/share/DtcR_Iz2F" target="_blank" rel="noopener noreferrer"><AtSign size={17} aria-hidden="true"/><span className="contact-button-label">Threads</span></a>
         </address>
-        <EnquiryForm/></div><aside className="contact-aside"><span className="kicker">AVAILABLE FOR PROJECTS</span><h3>Let’s make something meaningful.</h3><p>From a first idea to the finished experience.</p><div className="contact-services"><span>01 / Visual design</span><span>02 / Brand identity</span><span>03 / Websites & apps</span><span>04 / Digital automation</span></div><a className="editor-link" href="#work">Explore selected work <ArrowUpRight size={16} aria-hidden="true"/></a></aside></div>
+        <EnquiryForm/></div><aside className="contact-aside"><span className="kicker">PROJECT ENQUIRIES</span><h3>Let’s make something meaningful.</h3><p>From a first idea to the finished experience.</p><div className="contact-services">{services.map(service => <span key={service.title}>{service.title}</span>)}</div><a className="editor-link" href="#work">Explore selected work <ArrowUpRight size={16} aria-hidden="true"/></a></aside></div>
       </section>
     </main>
     <dialog ref={commandRef} className="command-dialog" onCancel={()=>setCommandOpen(false)} onClose={()=>{setCommandOpen(false);commandTrigger.current?.focus()}} onClick={e=>{if(e.target===e.currentTarget)setCommandOpen(false)}} aria-label="Quick navigation"><div className="command-inner"><div className="command-search"><Search size={20}/><input autoFocus placeholder="Search actions…" aria-label="Search actions" value={commandQuery} onChange={e=>setCommandQuery(e.target.value)}/><button type="button" aria-label="Close menu" onClick={()=>setCommandOpen(false)}><X size={18}/></button></div>{[{label:"Explore projects",href:"#work",Icon:LayoutGrid},{label:"View services",href:"#services",Icon:Layers},{label:"About me",href:"#about",Icon:UserRound},{label:"Start a project",href:"#contact",Icon:Mail},{label:"Switch appearance",href:"",Icon:theme==="dark"?Sun:Moon}].filter(x=>x.label.toLowerCase().includes(commandQuery.toLowerCase())).map(({label,href,Icon})=><button className="command-action" key={label} type="button" onClick={()=>{setCommandOpen(false);if(href)window.location.hash=href;else setTheme(t=>t==="dark"?"light":"dark")}}><Icon size={18}/><span>{label}</span><ArrowUpRight size={15}/></button>)}</div></dialog>
@@ -361,5 +379,5 @@ function EnquiryForm(){
   e.preventDefault();const form=e.currentTarget; if(busy)return;setBusy(true);setStatus("");
   try{const data=Object.fromEntries(new FormData(form));const res=await fetch("https://formsubmit.co/ajax/jaiprakashmdofficial@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({...data,_subject:"New portfolio enquiry",_template:"table"})});const result=await res.json();if(!res.ok||String(result.success)!=="true")throw new Error("Delivery not confirmed");setStatus("Enquiry accepted. Thank you!");form.reset()}catch{setStatus("Unable to submit right now. Please use the Email button or try again.")}finally{setBusy(false)}
  }
- return <form className="enquiry-form" onSubmit={submit}><h3>Send an enquiry.</h3><p>Tell me what you have in mind.</p><div className="enquiry-fields"><label>Name<input name="name" autoComplete="name" required maxLength={100}/></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={254}/></label><label>Project type<select name="service" required defaultValue=""><option value="" disabled>Select a service</option>{["Graphic design","Brand identity","Website / app","Automation","Other"].map(x=><option key={x}>{x}</option>)}</select></label><label>Budget (optional)<input name="budget" maxLength={100}/></label></div><label>Project details<textarea name="message" required minLength={10} maxLength={3000} rows={5}/></label><input name="_honey" tabIndex={-1} autoComplete="off" hidden/><button type="submit" disabled={busy}>{busy?"Sending…":"Send enquiry"} <ArrowUpRight size={16}/></button><p role="status" aria-live="polite">{status}</p></form>
+ return <form className="enquiry-form" onSubmit={submit}><h3>Send an enquiry.</h3><p>Tell me what you have in mind.</p><div className="enquiry-fields"><label>Name<input name="name" autoComplete="name" required maxLength={100}/></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={254}/></label><label>Project type<select name="service" required defaultValue=""><option value="" disabled>Select a service</option>{[...services.map(service=>service.title),"Other / not sure"].map(x=><option key={x}>{x}</option>)}</select></label><label>Budget (optional)<input name="budget" maxLength={100}/></label></div><label>Project details<textarea name="message" required minLength={10} maxLength={3000} rows={5}/></label><input name="_honey" tabIndex={-1} autoComplete="off" hidden/><button type="submit" disabled={busy}>{busy?"Sending…":"Send enquiry"} <ArrowUpRight size={16}/></button><p role="status" aria-live="polite">{status}</p></form>
 }
