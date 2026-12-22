@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { createRoot } from "react-dom/client"
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, ArrowUpRight, X, LayoutGrid, Layers, UserRound, Mail, FolderOpen, Home, Sun, Moon, Phone, Instagram } from "lucide-react"
 import "./styles.css"
 
 const github = "https://github.com/jaiprakashmd18"
@@ -321,10 +321,11 @@ function App() {
       <section id="contact" className="products" aria-labelledby="contact-title">
         <div className="section-line"><h2 id="contact-title">Get in touch<span>.</span></h2><a className="editor-link" href={onePageUrl} target="_blank" rel="noreferrer">Open one-page PDF <ArrowUpRight size={16} aria-hidden="true"/></a></div>
         <address className="contact-links">
-          <a href="mailto:jaiprakashmdofficial@gmail.com"><span className="contact-button-label">Email</span><ArrowUpRight size={16} aria-hidden="true"/></a>
-          <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><span className="contact-button-label">Instagram</span><ArrowUpRight size={16} aria-hidden="true"/></a>
-          <a href="tel:+995544110280"><span className="contact-button-label">Phone</span><ArrowUpRight size={16} aria-hidden="true"/></a>
+          <a href="mailto:jaiprakashmdofficial@gmail.com"><Mail size={17} aria-hidden="true"/><span className="contact-button-label">Email</span></a>
+          <a href="tel:+995544110280"><Phone size={17} aria-hidden="true"/><span className="contact-button-label">Phone</span></a>
+          <a href="https://www.instagram.com/jaiprakashmd/" target="_blank" rel="noreferrer"><Instagram size={17} aria-hidden="true"/><span className="contact-button-label">Instagram</span></a>
         </address>
+        <EnquiryForm/>
       </section>
     </main>
     <nav className="os-dock" aria-label="Showcase dock">{[{href:"#top",label:"Home",Icon:Home},{href:"#launcher-title",label:"Explore",Icon:LayoutGrid},{href:"#work",label:"Work",Icon:Layers},{href:"#about",label:"About",Icon:UserRound},{href:"#contact",label:"Contact",Icon:Mail}].map(({href,label,Icon})=><a key={href} href={href}><Icon size={21} aria-hidden="true"/><span>{label}</span></a>)}</nav>
@@ -343,3 +344,12 @@ function App() {
 }
 
 createRoot(document.getElementById("root")!).render(<React.StrictMode><App/></React.StrictMode>)
+
+function EnquiryForm(){
+ const [status,setStatus]=useState(""),[busy,setBusy]=useState(false);
+ async function submit(e:React.FormEvent<HTMLFormElement>){
+  e.preventDefault();const form=e.currentTarget; if(busy)return;setBusy(true);setStatus("");
+  try{const data=Object.fromEntries(new FormData(form));const res=await fetch("https://formsubmit.co/ajax/jaiprakashmdofficial@gmail.com",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify({...data,_subject:"New portfolio enquiry",_template:"table"})});const result=await res.json();if(!res.ok||String(result.success)!=="true")throw new Error("Delivery not confirmed");setStatus("Enquiry accepted. Thank you!");form.reset()}catch{setStatus("Unable to submit right now. Please use the Email button or try again.")}finally{setBusy(false)}
+ }
+ return <form className="enquiry-form" onSubmit={submit}><h3>Send an enquiry.</h3><p>Tell me what you have in mind.</p><div className="enquiry-fields"><label>Name<input name="name" autoComplete="name" required maxLength={100}/></label><label>Email<input name="email" type="email" autoComplete="email" required maxLength={254}/></label><label>Project type<select name="service" required defaultValue=""><option value="" disabled>Select a service</option>{["Graphic design","Brand identity","Website / app","Automation","Other"].map(x=><option key={x}>{x}</option>)}</select></label><label>Budget (optional)<input name="budget" maxLength={100}/></label></div><label>Project details<textarea name="message" required minLength={10} maxLength={3000} rows={5}/></label><input name="_honey" tabIndex={-1} autoComplete="off" hidden/><button type="submit" disabled={busy}>{busy?"Sending…":"Send enquiry"} <ArrowUpRight size={16}/></button><p role="status" aria-live="polite">{status}</p></form>
+}
