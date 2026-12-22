@@ -407,3 +407,17 @@ a:has(> .contact-button-label){display:flex;align-items:center;justify-content:s
 
 /* Showcase 3.1 */
 :root[data-theme] h1,:root[data-theme] h2{font-weight:550;letter-spacing:-.055em}.os-dock button{display:grid;place-items:center;min-width:44px;min-height:44px;border:0;border-radius:12px;background:transparent;color:var(--ink);cursor:pointer}.os-dock a[aria-current=location],.os-dock button:hover{background:var(--paper);color:var(--ink)}.command-dialog{position:fixed;inset:0;margin:auto;width:min(480px,calc(100% - 32px));max-height:80dvh;overflow:auto;padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 24px 80px #0005}.command-dialog::backdrop{background:#0008;backdrop-filter:blur(8px)}.command-inner{padding:12px;display:grid;gap:4px}.command-search{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line);margin-bottom:6px}.command-search input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit}.command-search button,.command-action{background:transparent;border:0;color:var(--ink);font:inherit;cursor:pointer}.command-action{display:flex;align-items:center;gap:12px;text-align:left;padding:12px;border-radius:10px;min-height:44px}.command-action span{flex:1}.command-action:hover,.command-action:focus-visible{background:var(--paper)}.os-dock{max-width:calc(100vw - 20px);box-sizing:border-box;bottom:max(12px,env(safe-area-inset-bottom))}@media(max-width:400px){.os-dock{gap:2px;padding:5px}.os-dock a,.os-dock button{min-width:44px;width:44px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Muse review: theme-aware contrast, viewport-safe navigation and enquiry controls. */
+:root { --header-clearance:6.25rem; --dock-clearance:6.5rem; scroll-padding-top:var(--header-clearance); scroll-padding-bottom:var(--dock-clearance); }
+:root[data-theme] body { padding-bottom:var(--dock-clearance); }
+:root[data-theme] .masthead,:root[data-theme] .os-dock { background:var(--panel); background:color-mix(in srgb,var(--panel) 97%,transparent); }
+[id],#top,#contact { scroll-margin-top:0; }
+:root[data-theme] .feature-love { color:var(--ink); }
+:root[data-theme] .feature-love .swipe-caption { color:var(--ink); }
+#contact .contact-links { grid-template-columns:repeat(3,minmax(0,1fr)); }
+#contact .enquiry-form :is(input,select,textarea,button) { scroll-margin-bottom:var(--dock-clearance); }
+#contact .enquiry-form button { min-height:48px; }
+@media(max-width:760px) { #contact .contact-links { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+@media(max-width:360px) { #contact .contact-links a:has(>.contact-button-label) { padding-inline:.35rem; gap:.3rem; font-size:.8rem; } }
+@media(max-width:320px) { #contact .contact-links { grid-template-columns:1fr; } }
